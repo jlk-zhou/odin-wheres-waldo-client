@@ -1,12 +1,33 @@
+import { Link } from "react-router";
+
+function MenuItem({ to, content }) {
+  return (
+    <Link
+      to={to}
+      className="text-blue-600 hover:text-blue-800 underline transition-colors duration-200"
+    >
+      {content}
+    </Link>
+  );
+}
+
 function MainMenu() {
   return (
     <>
-      <div>Main Menu</div>
-      <h1 class="text-3xl font-bold underline">
-        Hello world
-      </h1>
+      <h1>Where's Waldo?</h1>
+      <ul>
+        <li>
+          <MenuItem to={"/choose-map"} content={"Start Game"} />
+        </li>
+        <li>
+          <MenuItem to={"/leader-board"} content={"Leader Board"} />
+        </li>
+        <li>
+          <MenuItem to={"/how-to"} content={"How To Play"} />
+        </li>
+      </ul>
     </>
-  )
+  );
 }
 
-export default MainMenu 
+export default MainMenu;
