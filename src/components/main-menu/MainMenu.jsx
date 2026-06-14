@@ -1,3 +1,5 @@
+import React from "react"; 
+import PropTypes from "prop-types";
 import { Link } from "react-router";
 
 function MenuItem({ to, content }) {
@@ -14,7 +16,7 @@ function MenuItem({ to, content }) {
 function MainMenu() {
   return (
     <>
-      <h1>Where's Waldo?</h1>
+      <h1>Where&apos;s Waldo?</h1>
       <ul>
         <li>
           <MenuItem to={"/choose-map"} content={"Start Game"} />
@@ -28,6 +30,11 @@ function MainMenu() {
       </ul>
     </>
   );
+}
+
+MenuItem.propTypes = {
+  to: PropTypes.string, 
+  content: PropTypes.string
 }
 
 export default MainMenu;

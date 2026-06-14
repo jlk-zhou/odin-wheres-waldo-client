@@ -9,5 +9,5 @@ const router = createBrowserRouter(routes);
 const root = document.getElementById("root"); 
 
 ReactDOM.createRoot(root).render(
-  <RouterProvider router={router} fallbackElement={<div>Loading app...</div>} />
+  <RouterProvider router={router} />
 );
