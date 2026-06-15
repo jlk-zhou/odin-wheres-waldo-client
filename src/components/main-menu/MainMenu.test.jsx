@@ -1,15 +1,51 @@
 import React from "react";
 
-import { describe, it } from "vitest";
-import { render } from "@testing-library/react";
+import { beforeEach, describe, it, expect } from "vitest";
+import { render, screen } from "@testing-library/react";
 import routes from "../../routes/Routes";
 import { createMemoryRouter, RouterProvider } from "react-router";
+import userEvent from "@testing-library/user-event";
 
 describe("Main Menu", () => {
-  it("renders the start game button", () => {
+  // Situate app at home page before each test
+  beforeEach(() => {
     const router = createMemoryRouter(routes, {
       initialEntries: ["/"],
     });
     render(<RouterProvider router={router} />);
   });
+
+  it("renders the loading page initially", () => {
+    expect(screen.getByText(/loading/i)).toBeInTheDocument(); 
+  });
+
+  it("renders a 'Start Game' button that redirects to 'Choose Map' page on click", async () => {
+    const user = userEvent.setup(); 
+
+    const startGameButton = await screen.findByRole("link", {name: /start\sgame/i}); 
+    expect(startGameButton).toBeInTheDocument(); 
+
+    await user.click(startGameButton); 
+    expect(screen.getByText(/choose\s(?:\byour\b\s|\ba\b\s)?map/i)).toBeInTheDocument(); 
+  }); 
+
+  it("renders a 'Leader Board' button that redirects to its page on click", async () => {
+    const user = userEvent.setup(); 
+
+    const leaderBoardButton = await screen.findByRole("link", {name: /leader\s?board/i}); 
+    expect(leaderBoardButton).toBeInTheDocument(); 
+
+    await user.click(leaderBoardButton); 
+    expect(screen.getByText(/leader\s?board/i)).toBeInTheDocument(); 
+  }); 
+
+  it("renders the 'How To Play' button that redirects to its page on click", async () => {
+    const user = userEvent.setup(); 
+
+    const howToButton = await screen.findByRole("link", {name: /how\sto(?:\s\bplay\b)?/i}); 
+    expect(howToButton).toBeInTheDocument(); 
+
+    await user.click(howToButton); 
+    expect(screen.getByText(/how\sto(?:\s\bplay\b)?/i)).toBeInTheDocument(); 
+  }); 
 });
