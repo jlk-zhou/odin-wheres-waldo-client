@@ -3,7 +3,8 @@ import PropTypes from "prop-types";
 
 import FindTheseCharacters from "./PreGame";
 import data from "./data";
-import { Link } from "react-router";
+import { Link, useNavigation } from "react-router";
+import GlobalLoading from "../loading/Loading";
 
 function ChooseCharacterButton({ name }) {
   return (
@@ -30,18 +31,27 @@ function ChooseCharacterMenu() {
 }
 
 function Game() {
+  const navigation = useNavigation();
+  const isNavigating = Boolean(navigation.location);
+
+  console.log(isNavigating); 
   return (
     <>
-      <FindTheseCharacters />
-      <div>Game</div>
-      <ChooseCharacterMenu />
-      <Link to={"/"}>Main Menu</Link>
+      {isNavigating ? (
+        <GlobalLoading />
+      ) : (
+        <>
+          <FindTheseCharacters />
+          <div>Game</div>
+          <ChooseCharacterMenu />
+          <Link to={"/"}>Main Menu</Link>
+        </>
+      )}
     </>
   );
 }
-
 ChooseCharacterButton.propTypes = {
-  name: PropTypes.string, 
-}
+  name: PropTypes.string,
+};
 
 export default Game;

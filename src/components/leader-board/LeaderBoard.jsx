@@ -23,8 +23,8 @@ function LeaderBoard() {
         {records.map((record) => {
           return (
             <>
-              <li>
-                <Record key={record.id} name={record.name} time={record.time} />
+              <li key={record.id}>
+                <Record name={record.name} time={record.time} />
               </li>
             </>
           );

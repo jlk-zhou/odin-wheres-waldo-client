@@ -1,4 +1,4 @@
-async function getIllustrations() {
+async function getCharacters() {
   const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   await delay(1000);
   const characters = [
@@ -18,4 +18,4 @@ async function getIllustrations() {
   return characters;
 }
 
-export default getIllustrations;
+export default getCharacters;

@@ -7,7 +7,7 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import userEvent from "@testing-library/user-event";
 
 describe("Main Menu", () => {
-  // Situate app at home page before each test
+  // Situate app at Main Menu page before each test
   beforeEach(() => {
     const router = createMemoryRouter(routes, {
       initialEntries: ["/"],

@@ -6,7 +6,7 @@ async function getIllustrations() {
   }
 
   const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-  await delay(500);
+  await delay(300);
   const serverData = {
     records: [
       {
