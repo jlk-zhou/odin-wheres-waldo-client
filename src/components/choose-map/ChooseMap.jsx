@@ -1,5 +1,5 @@
 import React from "react"; 
-import { Link } from "react-router";
+import { Link, useOutletContext } from "react-router";
 import PropTypes from "prop-types";
 
 function MapButton({ mapName }) {
@@ -11,19 +11,18 @@ function MapButton({ mapName }) {
 }
 
 function ChooseMap() {
+  const illustrations = useOutletContext();
   return (
     <>
       <h1>Choose Map</h1>
       <ul>
-        <li>
-          <MapButton mapName={"Map 1"}></MapButton>
-        </li>
-        <li>
-          <MapButton mapName={"Map 2"}></MapButton>
-        </li>
-        <li>
-          <MapButton mapName={"Map 3"}></MapButton>
-        </li>
+        {illustrations.map((illustration) => {
+          return (
+            <li key={illustration.id}>
+              <MapButton mapName={illustration.name}/>
+            </li>
+          )
+        })}
       </ul>
       <Link to={"/"}>Main Menu</Link>
     </>

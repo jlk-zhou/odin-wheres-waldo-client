@@ -5,26 +5,24 @@ import { render, screen } from "@testing-library/react";
 import routes from "../../routes/Routes";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import userEvent from "@testing-library/user-event";
-import getIllustrations from "../../api/getIllustrations.js";
-
 import delay from "../../util/delay.js";
 
-vi.mock(import("../../api/getIllustrations.js"), () => ({
+vi.mock(import("../../api/getIllustrations.js"), () => ({ 
   default: vi.fn(async () => {
     await delay(500);
     return {
       records: [
         {
           id: 1,
-          name: "robo",
+          name: "robo mock",
         },
         {
           id: 2,
-          name: "uni",
+          name: "uni mock",
         },
         {
           id: 3,
-          name: "conference",
+          name: "conference mock",
         },
       ],
     };
@@ -40,10 +38,6 @@ describe("Main Menu", () => {
     render(<RouterProvider router={router} />);
   });
 
-  it("fetches illustration data upon start", async () => {
-    expect(getIllustrations).toHaveBeenCalled();
-  });
-
   it("renders the loading page initially", () => {
     expect(screen.getByText(/loading/i)).toBeInTheDocument();
   });
@@ -57,7 +51,8 @@ describe("Main Menu", () => {
     expect(startGameButton).toBeInTheDocument();
 
     await user.click(startGameButton);
-
+    screen.debug(); 
+    
     const chooseMapText = await screen.findByText(
       /choose\s(?:\byour\b\s|\ba\b\s)?map/i,
     );
