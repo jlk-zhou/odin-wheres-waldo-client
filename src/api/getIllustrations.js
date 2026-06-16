@@ -23,8 +23,8 @@ async function getIllustrations() {
       },
     ],
   };
-  memoizedData = serverData; 
-  return serverData; 
+  memoizedData = serverData;
+  return serverData;
 }
 
 export default getIllustrations;

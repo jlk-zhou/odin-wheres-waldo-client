@@ -1,30 +1,94 @@
 import React from "react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import routes from "../../routes/Routes";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import delay from "../../util/delay.js";
+
+vi.mock(import("../../api/getIllustrations.js"), () => ({
+  default: vi.fn(async () => {
+    await delay(500);
+    return {
+      records: [
+        {
+          id: 1,
+          name: "robo",
+        },
+        {
+          id: 2,
+          name: "uni",
+        },
+        {
+          id: 3,
+          name: "conference",
+        },
+      ],
+    };
+  }),
+}));
+
+vi.mock(import("../../api/getCharacters.js"), () => ({
+  default: vi.fn(async () => {
+    await delay(500);
+    return {
+      records: [
+        {
+          id: 1,
+          name: "Kaonashi",
+        },
+        {
+          id: 2,
+          name: "Simpson",
+        },
+        {
+          id: 3,
+          name: "Goku",
+        },
+      ],
+    };
+  }),
+}));
 
 describe("Choose Map Page", () => {
   // Situate app at Choose Map page before each test
-  beforeEach(() => {
+  beforeEach(async () => {
     const router = createMemoryRouter(routes, {
-      initialEntries: ["/", "/choose-map"],
-      initialIndex: 1,
+      initialEntries: ["/"],
     });
     render(<RouterProvider router={router} />);
+
+    // Manually navigate from home page so API gets called
+    const user = userEvent.setup();
+    const startGameButton = await screen.findByRole("link", {
+      name: /start\sgame/i,
+    });
+    await user.click(startGameButton);
+  });
+
+  it("renders the choose map buttons", async () => {
+    const chooseMapMenu = screen.getByRole("list");
+    const chooseMapButtons = within(chooseMapMenu).getAllByRole("link");
+
+    // There are three maps in our mock data so three buttons should be rendered
+    expect(chooseMapButtons.length).toEqual(3);
+
+    for (const button of chooseMapButtons) {
+      expect(button).toBeInTheDocument();
+    }
   });
 
   it("allows player to enter game by choosing a map", async () => {
     const user = userEvent.setup();
-
-    // Get all choose map buttons
-    const chooseMapMenu = screen.getByRole("list");
+    // // Get all choose map buttons
+    const chooseMapMenu = await screen.findByRole("list");
     const chooseMapButtons = within(chooseMapMenu).getAllByRole("link");
 
-    // Clicking on each choose map button should enter the game
-    for (const button of chooseMapButtons) {
-      await user.click(button);
+    for (let i = 0; i < chooseMapButtons.length; i++) {
+      // Clicking on each choose map button should enter the game
+      const chooseMapMenu = await screen.findByRole("list");
+      const chooseMapButtons = within(chooseMapMenu).getAllByRole("link");
+      await user.click(chooseMapButtons[i]);
 
       // Player is first asked to find required characters
       const preGameMessage = await screen.findByRole("heading", {
@@ -32,12 +96,15 @@ describe("Choose Map Page", () => {
       });
       expect(preGameMessage).toBeInTheDocument();
 
-      // Click main menu button to go back and test next choose map button
+      // Navigate back to where the app started in the loop
       const mainMenuButton = await screen.findByRole("link", {
         name: /main\smenu/i,
       });
       await user.click(mainMenuButton);
-    }
-
+      const startGameButton = await screen.findByRole("link", {
+        name: /start\sgame/i,
+      });
+      await user.click(startGameButton);
+     }
   });
 });

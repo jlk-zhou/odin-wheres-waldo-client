@@ -13,7 +13,7 @@ function MapButton({ mapName }) {
 function ChooseMap() {
   return (
     <>
-      <div>Choose Map</div>
+      <h1>Choose Map</h1>
       <ul>
         <li>
           <MapButton mapName={"Map 1"}></MapButton>
