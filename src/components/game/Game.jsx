@@ -3,8 +3,10 @@ import PropTypes from "prop-types";
 
 import FindTheseCharacters from "./PreGame";
 import data from "./data";
-import { Link, useNavigation } from "react-router";
-import GlobalLoading from "../loading/Loading";
+import { Link } from "react-router";
+import useTimeoutVisibility from "./hooks/useTimeoutVisibility";
+import MainGameArea from "./MainGameArea";
+import useToggleVisibility from "./hooks/useToggleVisibility";
 
 function ChooseCharacterButton({ name }) {
   return (
@@ -14,13 +16,13 @@ function ChooseCharacterButton({ name }) {
   );
 }
 
-function ChooseCharacterMenu() {
+function ChooseCharacterMenu({ onClick }) {
   return (
     <>
       <ul>
         {data.map((character) => {
           return (
-            <li key={character.id}>
+            <li key={character.id} onClick={onClick}>
               <ChooseCharacterButton name={character.name} />
             </li>
           );
@@ -31,24 +33,22 @@ function ChooseCharacterMenu() {
 }
 
 function Game() {
-  const navigation = useNavigation();
-  const isNavigating = Boolean(navigation.location);
-
+  const isInitMessageVisible = useTimeoutVisibility(3000);
+  const [isCharacterMenuVisible, handleClick] = useToggleVisibility(false);
   return (
     <>
-      {isNavigating ? (
-        <GlobalLoading />
-      ) : (
-        <>
-          <FindTheseCharacters />
-          <div>Game</div>
-          <ChooseCharacterMenu />
-          <Link to={"/"}>Main Menu</Link>
-        </>
-      )}
+      {isInitMessageVisible && <FindTheseCharacters />}
+      <MainGameArea onClick={handleClick} />
+      {isCharacterMenuVisible && <ChooseCharacterMenu onClick={handleClick}/>}
+      <Link to={"/"}>Main Menu</Link>
     </>
   );
 }
+
+ChooseCharacterMenu.propTypes = {
+  onClick: PropTypes.func.isRequired
+}
+
 ChooseCharacterButton.propTypes = {
   name: PropTypes.string,
 };

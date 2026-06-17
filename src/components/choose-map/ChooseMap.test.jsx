@@ -35,15 +35,15 @@ vi.mock(import("../../api/getCharacters.js"), () => ({
       records: [
         {
           id: 1,
-          name: "Kaonashi",
+          name: "Kaonashi mock",
         },
         {
           id: 2,
-          name: "Simpson",
+          name: "Simpson mock",
         },
         {
           id: 3,
-          name: "Goku",
+          name: "Goku mock",
         },
       ],
     };

@@ -51,7 +51,6 @@ describe("Main Menu", () => {
     expect(startGameButton).toBeInTheDocument();
 
     await user.click(startGameButton);
-    screen.debug(); 
     
     const chooseMapText = await screen.findByText(
       /choose\s(?:\byour\b\s|\ba\b\s)?map/i,
