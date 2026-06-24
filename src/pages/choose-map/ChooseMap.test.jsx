@@ -1,7 +1,7 @@
 import React from "react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import routes from "../../routes/Routes";
+import routes from "../Routes.jsx";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import delay from "../../util/delay.js";

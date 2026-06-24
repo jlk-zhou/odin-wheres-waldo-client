@@ -2,7 +2,7 @@ import React from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import delay from "../../util/delay.js";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import routes from "../../routes/Routes";
+import routes from "../Routes.jsx";
 import {
   render,
   screen,
@@ -34,7 +34,7 @@ vi.mock(import("../../api/getCharacters.js"), () => ({
   }),
 }));
 
-vi.mock(import("./MainGameArea.jsx"), () => ({
+vi.mock(import("./components/MainGameArea.jsx"), () => ({
   default: vi.fn(({ onClick }) => {
     return (
       <>

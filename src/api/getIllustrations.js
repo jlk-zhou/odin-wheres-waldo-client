@@ -1,30 +1,25 @@
+import { baseUrl } from "./baseUrl";
+
 let memoizedData = null;
 
 async function getIllustrations() {
-  if (memoizedData) {
-    return memoizedData;
-  }
+  try {
+    if (memoizedData) {
+      return memoizedData;
+    }
 
-  const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-  await delay(300);
-  const serverData = {
-    records: [
-      {
-        id: 1,
-        name: "robo",
-      },
-      {
-        id: 2,
-        name: "uni",
-      },
-      {
-        id: 3,
-        name: "conference",
-      },
-    ],
-  };
-  memoizedData = serverData;
-  return serverData;
+    const response = await fetch(`${baseUrl}/illustrations`);
+
+    if (!response.ok) {
+      throw new Error(`Response status: ${response.status}`);
+    }
+
+    const result = await response.json();
+    memoizedData = result;
+    return result;
+  } catch (error) {
+    console.error(error.message);
+  }
 }
 
 export default getIllustrations;

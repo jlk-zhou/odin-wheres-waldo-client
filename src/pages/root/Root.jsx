@@ -7,10 +7,9 @@ function Root() {
   const navigation = useNavigation();
   const isNavigating = Boolean(navigation.location);
 
-  const { records } = useLoaderData();
-
+  const result = useLoaderData();
   return (
-    <>{isNavigating ? <GlobalLoading /> : <Outlet context={records} />}</>
+    <>{isNavigating ? <GlobalLoading /> : <Outlet context={result} />}</>
   );
 }
 

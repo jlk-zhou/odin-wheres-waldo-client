@@ -3,7 +3,7 @@ import "./index.css";
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router";
 
-import routes from "./routes/Routes"
+import routes from "./pages/Routes"
 
 const router = createBrowserRouter(routes); 
 const root = document.getElementById("root"); 

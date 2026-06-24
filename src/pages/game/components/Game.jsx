@@ -1,12 +1,10 @@
 import React from "react";
 import PropTypes from "prop-types";
 
-import FindTheseCharacters from "./PreGame";
-import data from "./data";
+import data from "../data";
 import { Link } from "react-router";
-import useTimeoutVisibility from "./hooks/useTimeoutVisibility";
 import MainGameArea from "./MainGameArea";
-import useToggleVisibility from "./hooks/useToggleVisibility";
+import useToggleVisibility from "../hooks/useToggleVisibility";
 
 function ChooseCharacterButton({ name }) {
   return (
@@ -33,15 +31,15 @@ function ChooseCharacterMenu({ onClick }) {
 }
 
 function Game() {
-  const isInitMessageVisible = useTimeoutVisibility(3000);
   const [isCharacterMenuVisible, handleClick] = useToggleVisibility(false);
   return (
-    <>
-      {isInitMessageVisible && <FindTheseCharacters />}
+    <div className={`
+      relative
+    `}>
       <MainGameArea onClick={handleClick} />
       {isCharacterMenuVisible && <ChooseCharacterMenu onClick={handleClick}/>}
       <Link to={"/"}>Main Menu</Link>
-    </>
+    </div>
   );
 }
 
