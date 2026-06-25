@@ -1,29 +1,34 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { Link, useLoaderData } from "react-router";
 
 function Character({ name, icon }) {
   return (
-    <>
-      <div className={`
+    <div
+      className={`
           flex
           items-center
           gap-5 
-        `}>
-        <img className={`
+        `}
+    >
+      <img
+        className={`
           size-15
         `}
-        src={icon} alt={name} />
-        <p className={`
+        src={icon}
+        alt={name}
+      />
+      <p
+        className={`
             text-xl
-          `}>{name}</p>
-      </div>
-    </>
+          `}
+      >
+        {name}
+      </p>
+    </div>
   );
 }
 
-function FindTheseCharacters() {
-  const characters = useLoaderData(); 
+function FindTheseCharacters({ characters, onClick }) {
   return (
     <div
       className={`
@@ -46,36 +51,47 @@ function FindTheseCharacters() {
       >
         Find These Characters:
       </h1>
-      <ul className={`
+      <ul
+        className={`
           flex
           flex-col
           justify-center
           items-start
           gap-5
-        `}>
+        `}
+      >
         {characters.map((character) => {
           return (
             <li key={character.id}>
-              <Character name={character.name} icon={character.imageUrl}/>
+              <Character name={character.name} icon={character.imageUrl} />
             </li>
           );
         })}
       </ul>
-      <Link
+      <button
         className={`
+          border-2
+          w-20
+          h-10
           text-xl
+          cursor-pointer
         `}
-        to="/game"
+        onClick={onClick}
       >
         Go!
-      </Link>
+      </button>
     </div>
   );
 }
 
 Character.propTypes = {
   name: PropTypes.string,
-  icon: PropTypes.string
+  icon: PropTypes.string,
+};
+
+FindTheseCharacters.propTypes = {
+  characters: PropTypes.array,
+  onClick: PropTypes.func,
 };
 
 export default FindTheseCharacters;

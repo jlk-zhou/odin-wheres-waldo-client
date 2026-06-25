@@ -13,7 +13,6 @@ import getIllustrations from "../api/getIllustrations";
 import getCharacters from "../api/getCharacters";
 import Root from "./root/Root";
 import getRecords from "../api/getRecords";
-import FindTheseCharacters from "./game/components/PreGame";
 
 const routes = [
   {
@@ -32,12 +31,8 @@ const routes = [
         Component: ChooseMap,
       },
       {
-        path: "/pre-game/:illustrationId", 
+        path: "/game/:illustrationId",
         loader: getCharacters, 
-        Component: FindTheseCharacters, 
-      }, 
-      {
-        path: "/game",
         Component: Game,
       },
       {

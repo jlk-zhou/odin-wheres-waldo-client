@@ -23,7 +23,7 @@ function MapButton({ id, mapName, imageUrl }) {
         style={{
           backgroundImage: `url(${imageUrl})`,
         }}
-        to={`/pre-game/${id}`}
+        to={`/game/${id}`}
       >
         <div className={`
           absolute

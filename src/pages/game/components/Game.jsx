@@ -1,54 +1,38 @@
-import React from "react";
-import PropTypes from "prop-types";
+import React, { useState } from "react";
 
-import data from "../data";
-import { Link } from "react-router";
+import { useLoaderData, useOutletContext, useParams } from "react-router";
 import MainGameArea from "./MainGameArea";
-import useToggleVisibility from "../hooks/useToggleVisibility";
-
-function ChooseCharacterButton({ name }) {
-  return (
-    <>
-      <div>{name}</div>
-    </>
-  );
-}
-
-function ChooseCharacterMenu({ onClick }) {
-  return (
-    <>
-      <ul>
-        {data.map((character) => {
-          return (
-            <li key={character.id} onClick={onClick}>
-              <ChooseCharacterButton name={character.name} />
-            </li>
-          );
-        })}
-      </ul>
-    </>
-  );
-}
+import FindTheseCharacters from "./PreGame";
 
 function Game() {
-  const [isCharacterMenuVisible, handleClick] = useToggleVisibility(false);
+  const [gameState, setGameState] = useState("pre");
+  const handleClosePreGame = () => {
+    setGameState("during");
+  };
+
+  const params = useParams();
+  const illustration = useOutletContext().find(
+    (illustration) => (illustration.id = params.illustrationId),
+  );
+
+  const characters = useLoaderData();
+
   return (
-    <div className={`
+    <div
+      className={`
       relative
-    `}>
-      <MainGameArea onClick={handleClick} />
-      {isCharacterMenuVisible && <ChooseCharacterMenu onClick={handleClick}/>}
-      <Link to={"/"}>Main Menu</Link>
+      h-screen
+    `}
+    >
+      {gameState === "pre" && (
+        <FindTheseCharacters
+          characters={characters}
+          onClick={handleClosePreGame}
+        />
+      )}
+      {gameState === "during" && <MainGameArea characters={characters} illustration={illustration} />} 
     </div>
   );
 }
-
-ChooseCharacterMenu.propTypes = {
-  onClick: PropTypes.func.isRequired
-}
-
-ChooseCharacterButton.propTypes = {
-  name: PropTypes.string,
-};
 
 export default Game;
