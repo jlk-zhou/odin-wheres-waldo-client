@@ -27,12 +27,12 @@ function ChooseCharacterButton({ name, icon }) {
       ></div>
       <img
         className={`
+          m-2
           size-15
         `}
         src={icon}
         alt={name}
       />
-      <p className={`text-center w-full`}>{name}</p>
     </button>
   );
 }
@@ -56,10 +56,11 @@ function ChooseCharacterMenu({ characters, coordinates, onClick }) {
           flex-col
           justify-stretch
           items-stretch
+          w-fit
+          h-fit
         `}
         style={{
-          width: "200px",
-          height: "200px",
+          height: "250px",
         }}
       >
         {characters.map((character) => {
@@ -81,6 +82,29 @@ function ChooseCharacterMenu({ characters, coordinates, onClick }) {
       </ul>
     </div>
   );
+}
+
+function Stopwatch() {
+  return (
+    <div className={`
+      absolute
+      bottom-4
+      left-4
+      border-2
+      text-white
+      p-2
+    `}>
+      <div className={`
+          absolute
+          inset-0
+          backdrop-brightness-50
+          -z-1
+        `}></div>
+      <p className={`
+          text-xl
+        `}>00:00:00</p>
+    </div>
+  )
 }
 
 function CharacterFoundStatus({ character }) {
@@ -186,6 +210,7 @@ function MainGameArea({ characters, illustration }) {
           bottom-0
         `}
       >
+        <Stopwatch />
         <Link
           className={`
           absolute

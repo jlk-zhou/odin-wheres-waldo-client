@@ -2,6 +2,7 @@ import React, { useState } from "react";
 
 import { useLoaderData, useOutletContext, useParams } from "react-router";
 import MainGameArea from "./MainGameArea";
+import Result from "./Result";
 import FindTheseCharacters from "./PreGame";
 
 function Game() {
@@ -31,6 +32,7 @@ function Game() {
         />
       )}
       {gameState === "during" && <MainGameArea characters={characters} illustration={illustration} />} 
+      {gameState === "result" && <Result />}
     </div>
   );
 }

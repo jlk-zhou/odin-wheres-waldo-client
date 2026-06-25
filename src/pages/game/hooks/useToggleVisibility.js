@@ -4,8 +4,8 @@ function useToggleVisibility(dimension, initialVisibility = false) {
   const [coordinates, setCoordinates] = useState({x: 0, y: 0});
   const [isVisible, setIsVisible] = useState(initialVisibility);
 
-  const widthPx = 200;
-  const heightPx = 210;
+  const widthPx = 100;
+  const heightPx = 270;
 
   const handleClick = (event) => {
     console.log(event.nativeEvent.target); 

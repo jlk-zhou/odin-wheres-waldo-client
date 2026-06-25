@@ -2,7 +2,6 @@ import React from "react";
 import MainMenu from "./main-menu/MainMenu";
 import ChooseMap from "./choose-map/ChooseMap";
 import Game from "./game/components/Game";
-import Result from "./result/Result";
 import LeaderBoard from "./leader-board/LeaderBoard";
 import HowTo from "./how-to/HowTo";
 
@@ -34,10 +33,6 @@ const routes = [
         path: "/game/:illustrationId",
         loader: getCharacters, 
         Component: Game,
-      },
-      {
-        path: "/result",
-        Component: Result,
       },
       {
         path: "/leader-board",
