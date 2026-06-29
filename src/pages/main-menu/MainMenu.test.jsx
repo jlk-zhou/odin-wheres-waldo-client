@@ -1,33 +1,33 @@
 import React from "react";
 
-import { beforeEach, describe, it, expect, vi } from "vitest";
+import { beforeEach, describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import routes from "../Routes.jsx";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import userEvent from "@testing-library/user-event";
-import delay from "../../util/delay.js";
+// import delay from "../../util/delay.js";
 
-vi.mock(import("../../api/getIllustrations.js"), () => ({ 
-  default: vi.fn(async () => {
-    await delay(500);
-    return {
-      records: [
-        {
-          id: 1,
-          name: "robo mock",
-        },
-        {
-          id: 2,
-          name: "uni mock",
-        },
-        {
-          id: 3,
-          name: "conference mock",
-        },
-      ],
-    };
-  }),
-}));
+// vi.mock(import("../../api/getIllustrations.js"), () => ({ 
+//   default: vi.fn(async () => {
+//     await delay(500);
+//     return {
+//       records: [
+//         {
+//           id: 1,
+//           name: "robo mock",
+//         },
+//         {
+//           id: 2,
+//           name: "uni mock",
+//         },
+//         {
+//           id: 3,
+//           name: "conference mock",
+//         },
+//       ],
+//     };
+//   }),
+// }));
 
 describe("Main Menu", () => {
   // Situate app at Main Menu page before each test

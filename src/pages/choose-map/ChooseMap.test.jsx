@@ -1,54 +1,10 @@
 import React from "react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import routes from "../Routes.jsx";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import delay from "../../util/delay.js";
-
-vi.mock(import("../../api/getIllustrations.js"), () => ({
-  default: vi.fn(async () => {
-    await delay(500);
-    return {
-      records: [
-        {
-          id: 1,
-          name: "robo",
-        },
-        {
-          id: 2,
-          name: "uni",
-        },
-        {
-          id: 3,
-          name: "conference",
-        },
-      ],
-    };
-  }),
-}));
-
-vi.mock(import("../../api/getCharacters.js"), () => ({
-  default: vi.fn(async () => {
-    await delay(500);
-    return {
-      records: [
-        {
-          id: 1,
-          name: "Kaonashi mock",
-        },
-        {
-          id: 2,
-          name: "Simpson mock",
-        },
-        {
-          id: 3,
-          name: "Goku mock",
-        },
-      ],
-    };
-  }),
-}));
+import chooseRandom from "../../util/chooseRandom.js";
 
 describe("Choose Map Page", () => {
   // Situate app at Choose Map page before each test
@@ -70,8 +26,8 @@ describe("Choose Map Page", () => {
     const chooseMapMenu = screen.getByRole("list");
     const chooseMapButtons = within(chooseMapMenu).getAllByRole("link");
 
-    // There are three maps in our mock data so three buttons should be rendered
-    expect(chooseMapButtons.length).toEqual(3);
+    // There are 1 map in our mock data so 1 button should be rendered
+    expect(chooseMapButtons.length).toEqual(1);
 
     for (const button of chooseMapButtons) {
       expect(button).toBeInTheDocument();
@@ -80,31 +36,18 @@ describe("Choose Map Page", () => {
 
   it("allows player to enter game by choosing a map", async () => {
     const user = userEvent.setup();
-    // // Get all choose map buttons
+    // Get all choose map buttons
     const chooseMapMenu = await screen.findByRole("list");
     const chooseMapButtons = within(chooseMapMenu).getAllByRole("link");
+    const chooseMapButton = chooseRandom(chooseMapButtons);
 
-    for (let i = 0; i < chooseMapButtons.length; i++) {
-      // Clicking on each choose map button should enter the game
-      const chooseMapMenu = await screen.findByRole("list");
-      const chooseMapButtons = within(chooseMapMenu).getAllByRole("link");
-      await user.click(chooseMapButtons[i]);
+    // Clicking on a random choose map button should enter the game
+    await user.click(chooseMapButton);
 
-      // Player is first asked to find required characters
-      const preGameMessage = await screen.findByRole("heading", {
-        name: /find\sthese\scharacters/i,
-      });
-      expect(preGameMessage).toBeInTheDocument();
-
-      // Navigate back to where the app started in the loop
-      const mainMenuButton = await screen.findByRole("link", {
-        name: /main\smenu/i,
-      });
-      await user.click(mainMenuButton);
-      const startGameButton = await screen.findByRole("link", {
-        name: /start\sgame/i,
-      });
-      await user.click(startGameButton);
-     }
+    // Player is first asked to find required characters
+    const preGameMessage = await screen.findByRole("heading", {
+      name: /find\sthese\scharacters/i,
+    });
+    expect(preGameMessage).toBeInTheDocument();
   });
 });

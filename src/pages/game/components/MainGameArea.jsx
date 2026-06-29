@@ -31,7 +31,7 @@ function ChooseCharacterButton({ name, icon }) {
           size-15
         `}
         src={icon}
-        alt={name}
+        alt={`choose-${name}`}
       />
     </button>
   );
@@ -193,6 +193,7 @@ function MainGameArea({ characters, illustration }) {
           w-screen
           inset-0
           top-0
+          
         `}
         src={illustration.resourceUrl}
         alt={illustration.name}

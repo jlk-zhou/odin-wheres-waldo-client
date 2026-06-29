@@ -1,75 +1,42 @@
 import React from "react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import delay from "../../util/delay.js";
+import { beforeEach, describe, expect, it } from "vitest";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import routes from "../Routes.jsx";
 import {
   render,
   screen,
-  waitForElementToBeRemoved,
   within,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import chooseRandom from "../../util/chooseRandom.js";
 
-vi.mock(import("../../api/getCharacters.js"), () => ({
-  default: vi.fn(async () => {
-    await delay(500);
-    return {
-      records: [
-        {
-          id: 1,
-          name: "Kaonashi mock",
-        },
-        {
-          id: 2,
-          name: "Simpson mock",
-        },
-        {
-          id: 3,
-          name: "Goku mock",
-        },
-      ],
-    };
-  }),
-}));
-
-vi.mock(import("./components/MainGameArea.jsx"), () => ({
-  default: vi.fn(({ onClick }) => {
-    return (
-      <>
-        <div onClick={onClick}>
-          <p>Main Game Area Mock</p>
-        </div>
-      </>
-    );
-  }),
-}));
-
 describe("Game Page", () => {
   beforeEach(async () => {
     const router = createMemoryRouter(routes, {
-      initialEntries: ["/game"],
+      initialEntries: ["/choose-map"],
     });
     render(<RouterProvider router={router} />);
+    const user = userEvent.setup();
+
+    const chooseMapMenu = await screen.findByRole("list");
+    const chooseMapButtons = within(chooseMapMenu).getAllByRole("link");
+    const chooseMapButton = chooseRandom(chooseMapButtons);
+
+    await user.click(chooseMapButton);
   });
 
-  it("first prompts temporarily to find following characters", async () => {
+  it("prompts to find specific characters before allowing player to enter main game area", async () => {
+    const user = userEvent.setup();
+
     const findCharactersText = await screen.findByRole("heading", {
       name: /find\sthese\scharacters/i,
     });
     expect(findCharactersText).toBeInTheDocument();
-    await waitForElementToBeRemoved(
-      () =>
-        screen.queryByRole("heading", {
-          name: /find\sthese\scharacters/i,
-        }),
-      { timeout: 5000 },
-    );
-  });
 
-  it("renders the main game area", async () => {
-    const mainGameArea = await screen.findByText("Main Game Area Mock");
+    const goButton = screen.getByRole("button", { name: /go/i });
+    await user.click(goButton);
+
+    const mainGameArea = await screen.getByAltText("RoboTown");
     expect(mainGameArea).toBeInTheDocument();
   });
 });
@@ -77,55 +44,55 @@ describe("Game Page", () => {
 describe("Game Mechanisms", () => {
   beforeEach(async () => {
     const router = createMemoryRouter(routes, {
-      initialEntries: ["/game"],
+      initialEntries: ["/choose-map"],
     });
     render(<RouterProvider router={router} />);
+    const user = userEvent.setup();
 
-    // Wait for the initial prompting message to disappear
-    const findCharactersText = await screen.findByRole("heading", {
-      name: /find\sthese\scharacters/i,
-    });
-    expect(findCharactersText).toBeInTheDocument();
-    await waitForElementToBeRemoved(
-      () =>
-        screen.queryByRole("heading", {
-          name: /find\sthese\scharacters/i,
-        }),
-      {
-        timeout: 5000,
-      },
-    );
+    const chooseMapMenu = await screen.findByRole("list");
+    const chooseMapButtons = within(chooseMapMenu).getAllByRole("link");
+    const chooseMapButton = chooseRandom(chooseMapButtons);
+
+    await user.click(chooseMapButton);
+
+    const goButton = screen.getByRole("button", { name: /go/i });
+    await user.click(goButton);
   });
 
   it("toggles the character picking menu when clicking on the main game area", async () => {
     const user = userEvent.setup();
 
     // Click on the map to pretend to "find Waldo"
-    const mainGameArea = await screen.findByText("Main Game Area Mock");
+    const mapImage = await screen.findByAltText("RoboTown");
+    const mainGameArea = mapImage.closest("div");
     await user.click(mainGameArea);
 
     // A menu should appear for identifying the character meant to be found
-    const characterList = screen.getByRole("list");
-    expect(characterList).toBeInTheDocument();
+    const characterList = screen.getAllByAltText(/choose-/i);
+    characterList.forEach((character) => expect(character).toBeInTheDocument());
 
-    // Clicking the map should turn the menu off
-    await user.click(mainGameArea);
-    expect(characterList).not.toBeInTheDocument();
+    // Clicking on the main game area should toggle off the character list
+    await user.click(mainGameArea); 
+
+    const characterListOff = screen.queryAllByAltText(/choose-/i); 
+    expect(characterListOff).toHaveLength(0); 
   });
 
   it("toggles off the character menu when itself is clicked on", async () => {
-    const user = userEvent.setup(); 
+    const user = userEvent.setup();
 
     // Again, make the character list appear
-    const mainGameArea = await screen.findByText("Main Game Area Mock");
+    const mapImage = await screen.findByAltText("RoboTown");
+    const mainGameArea = mapImage.closest("div");
     await user.click(mainGameArea);
-    const characterList = screen.getByRole("list");
-    expect(characterList).toBeInTheDocument(); 
+    const characterList = screen.getAllByAltText(/choose-/i);
+    characterList.forEach((character) => expect(character).toBeInTheDocument());
 
     // Choosing any random character should turn it off
-    const characters = within(characterList).getAllByRole("listitem"); 
-    const randomCharacter = chooseRandom(characters); 
-    await user.click(randomCharacter); 
-    expect(characterList).not.toBeInTheDocument(); 
-  }) 
+    const randomCharacter = chooseRandom(characterList).closest("button");
+    await user.click(randomCharacter);
+
+    const characterListOff = screen.queryAllByAltText(/choose-/i); 
+    expect(characterListOff).toHaveLength(0); 
+  });
 });

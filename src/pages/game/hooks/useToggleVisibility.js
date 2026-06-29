@@ -8,7 +8,6 @@ function useToggleVisibility(dimension, initialVisibility = false) {
   const heightPx = 270;
 
   const handleClick = (event) => {
-    console.log(event.nativeEvent.target); 
     let x;
     if (window.innerWidth - event.clientX < widthPx) {
       x = event.nativeEvent.pageX - widthPx;
