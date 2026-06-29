@@ -6,33 +6,12 @@ import useToggleVisibility from "../hooks/useToggleVisibility";
 function ChooseCharacterButton({ name, icon }) {
   return (
     <button
-      className={`
-      relative
-      border-2
-      w-full
-      h-full
-      flex
-      items-center
-      cursor-pointer
-    `}
+      className={`relative flex h-full w-full cursor-pointer items-center border-2`}
     >
       <div
-        className={`
-          absolute
-          inset-0
-          size-full
-          backdrop-brightness-50
-          -z-1
-        `}
+        className={`absolute inset-0 -z-1 size-full backdrop-brightness-50`}
       ></div>
-      <img
-        className={`
-          m-2
-          size-15
-        `}
-        src={icon}
-        alt={`choose-${name}`}
-      />
+      <img className={`m-2 size-15`} src={icon} alt={`choose-${name}`} />
     </button>
   );
 }
@@ -40,38 +19,21 @@ function ChooseCharacterButton({ name, icon }) {
 function ChooseCharacterMenu({ characters, coordinates, onClick }) {
   return (
     <div
-      className={`
-      absolute
-      text-white
-      z-2
-    `}
+      className={`absolute z-2 text-white`}
       style={{
         left: `${coordinates.x}px`,
         top: `${coordinates.y}px`,
       }}
     >
       <ul
-        className={`
-          flex
-          flex-col
-          justify-stretch
-          items-stretch
-          w-fit
-          h-fit
-        `}
+        className={`flex h-fit w-fit flex-col items-stretch justify-stretch`}
         style={{
           height: "250px",
         }}
       >
         {characters.map((character) => {
           return (
-            <li
-              className={`
-              grow
-            `}
-              key={character.id}
-              onClick={onClick}
-            >
+            <li className={`grow`} key={character.id} onClick={onClick}>
               <ChooseCharacterButton
                 name={character.name}
                 icon={character.imageUrl}
@@ -86,36 +48,20 @@ function ChooseCharacterMenu({ characters, coordinates, onClick }) {
 
 function Stopwatch() {
   return (
-    <div className={`
-      absolute
-      bottom-4
-      left-4
-      border-2
-      text-white
-      p-2
-    `}>
-      <div className={`
-          absolute
-          inset-0
-          backdrop-brightness-50
-          -z-1
-        `}></div>
-      <p className={`
-          text-xl
-        `}>00:00:00</p>
+    <div className={`absolute bottom-4 left-4 border-2 p-2 text-white`}>
+      <div className={`absolute inset-0 -z-1 backdrop-brightness-50`}></div>
+      <p className={`text-xl`}>00:00:00</p>
     </div>
-  )
+  );
 }
 
 function CharacterFoundStatus({ character }) {
   return (
     <div>
       <img
-        className={`
-        size-15
-        `}
+        className={`size-15`}
         src={character.imageUrl}
-        alt={character.name}
+        alt={`is-${character.name}-found`}
       />
     </div>
   );
@@ -123,41 +69,12 @@ function CharacterFoundStatus({ character }) {
 
 function CharactersFoundStatus({ characters }) {
   return (
-    <div className={`
-      sticky
-      top-4
-    `}>
+    <div className={`sticky top-4`}>
       <div
-        className={`
-        absolute
-        inset-0
-        z-1
-        top-0
-        border-2
-        border-white
-        w-fit
-        h-fit
-        mx-auto
-        p-3
-    `}
+        className={`absolute inset-0 top-0 z-1 mx-auto h-fit w-fit border-2 border-white p-3`}
       >
-        <div
-          className={`
-          absolute
-          inset-0
-          backdrop-brightness-50
-          -z-1
-        `}
-        ></div>
-        <ul
-          className={`
-          flex
-          justify-between
-          gap-3
-          text-white
-          z-1
-        `}
-        >
+        <div className={`absolute inset-0 -z-1 backdrop-brightness-50`}></div>
+        <ul className={`z-1 flex justify-between gap-3 text-white`}>
           {characters.map((character) => {
             return (
               <li key={character.id}>
@@ -181,20 +98,10 @@ function MainGameArea({ characters, illustration }) {
     useToggleVisibility(dimension);
 
   return (
-    <div
-      className={`
-      relative
-    `}
-      onClick={handleClick}
-    >
+    <div className={`relative`} onClick={handleClick}>
       <CharactersFoundStatus characters={characters} />
       <img
-        className={`
-          w-screen
-          inset-0
-          top-0
-          
-        `}
+        className={`inset-0 top-0 w-screen`}
         src={illustration.resourceUrl}
         alt={illustration.name}
       />
@@ -205,35 +112,13 @@ function MainGameArea({ characters, illustration }) {
           onClick={handleClick}
         />
       )}
-      <div
-        className={`
-          sticky
-          bottom-0
-        `}
-      >
+      <div className={`sticky bottom-0`}>
         <Stopwatch />
         <Link
-          className={`
-          absolute
-          bottom-4
-          right-4
-          flex
-          justify-center
-          items-center
-          w-25
-          h-10
-          text-white
-          border-2
-        `}
+          className={`absolute right-4 bottom-4 flex h-10 w-25 items-center justify-center border-2 text-white`}
           to={"/"}
         >
-          <div
-            className={`
-              absolute
-              inset-0
-              backdrop-brightness-50
-            `}
-          ></div>
+          <div className={`absolute inset-0 backdrop-brightness-50`}></div>
           <p className={`z-1`}>Main Menu</p>
         </Link>
       </div>

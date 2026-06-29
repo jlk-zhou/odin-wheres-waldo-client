@@ -3,27 +3,9 @@ import PropTypes from "prop-types";
 
 function Character({ name, icon }) {
   return (
-    <div
-      className={`
-          flex
-          items-center
-          gap-5 
-        `}
-    >
-      <img
-        className={`
-          size-15
-        `}
-        src={icon}
-        alt={name}
-      />
-      <p
-        className={`
-            text-xl
-          `}
-      >
-        {name}
-      </p>
+    <div className={`flex items-center gap-5`}>
+      <img className={`size-15`} src={icon} alt={name} />
+      <p className={`text-xl`}>{name}</p>
     </div>
   );
 }
@@ -31,35 +13,10 @@ function Character({ name, icon }) {
 function FindTheseCharacters({ characters, onClick }) {
   return (
     <div
-      className={`
-      absolute
-      inset-0
-      flex
-      flex-col
-      justify-evenly
-      items-center
-      w-screen
-      h-screen
-      bg-black
-      text-white
-    `}
+      className={`absolute inset-0 flex h-screen w-screen flex-col items-center justify-evenly bg-black text-white`}
     >
-      <h1
-        className={`
-          text-2xl
-        `}
-      >
-        Find These Characters:
-      </h1>
-      <ul
-        className={`
-          flex
-          flex-col
-          justify-center
-          items-start
-          gap-5
-        `}
-      >
+      <h1 className={`text-2xl`}>Find These Characters:</h1>
+      <ul className={`flex flex-col items-start justify-center gap-5`}>
         {characters.map((character) => {
           return (
             <li key={character.id}>
@@ -69,13 +26,7 @@ function FindTheseCharacters({ characters, onClick }) {
         })}
       </ul>
       <button
-        className={`
-          border-2
-          w-20
-          h-10
-          text-xl
-          cursor-pointer
-        `}
+        className={`h-10 w-20 cursor-pointer border-2 text-xl`}
         onClick={onClick}
       >
         Go!

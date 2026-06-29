@@ -2,11 +2,7 @@ import React from "react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import routes from "../Routes.jsx";
-import {
-  render,
-  screen,
-  within,
-} from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import chooseRandom from "../../util/chooseRandom.js";
 
@@ -38,6 +34,26 @@ describe("Game Page", () => {
 
     const mainGameArea = await screen.getByAltText("RoboTown");
     expect(mainGameArea).toBeInTheDocument();
+  });
+
+  it("displays a found status bar for characters", async () => {
+    const user = userEvent.setup();
+    const goButton = await screen.findByRole("button", { name: /go/i });
+    await user.click(goButton);
+
+    const foundCharactersBar = screen.getAllByAltText(/is-(?:\w+)-found/i);
+    foundCharactersBar.forEach((character) =>
+      expect(character).toBeInTheDocument(),
+    );
+  });
+
+  it("displays a stopwatch", async () => {
+    const user = userEvent.setup();
+    const goButton = screen.getByRole("button", { name: /go/i });
+    await user.click(goButton);
+
+    const stopwatch = screen.getByText(/^\d\d:\d\d:\d\d$/);
+    expect(stopwatch).toBeInTheDocument();
   });
 });
 
@@ -72,10 +88,10 @@ describe("Game Mechanisms", () => {
     characterList.forEach((character) => expect(character).toBeInTheDocument());
 
     // Clicking on the main game area should toggle off the character list
-    await user.click(mainGameArea); 
+    await user.click(mainGameArea);
 
-    const characterListOff = screen.queryAllByAltText(/choose-/i); 
-    expect(characterListOff).toHaveLength(0); 
+    const characterListOff = screen.queryAllByAltText(/choose-/i);
+    expect(characterListOff).toHaveLength(0);
   });
 
   it("toggles off the character menu when itself is clicked on", async () => {
@@ -92,7 +108,7 @@ describe("Game Mechanisms", () => {
     const randomCharacter = chooseRandom(characterList).closest("button");
     await user.click(randomCharacter);
 
-    const characterListOff = screen.queryAllByAltText(/choose-/i); 
-    expect(characterListOff).toHaveLength(0); 
+    const characterListOff = screen.queryAllByAltText(/choose-/i);
+    expect(characterListOff).toHaveLength(0);
   });
 });

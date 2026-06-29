@@ -19,19 +19,16 @@ function Game() {
   const characters = useLoaderData();
 
   return (
-    <div
-      className={`
-      relative
-      h-screen
-    `}
-    >
+    <div className={`relative h-screen`}>
       {gameState === "pre" && (
         <FindTheseCharacters
           characters={characters}
           onClick={handleClosePreGame}
         />
       )}
-      {gameState === "during" && <MainGameArea characters={characters} illustration={illustration} />} 
+      {gameState === "during" && (
+        <MainGameArea characters={characters} illustration={illustration} />
+      )}
       {gameState === "result" && <Result />}
     </div>
   );

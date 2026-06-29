@@ -7,31 +7,15 @@ function MapButton({ id, mapName, imageUrl }) {
     <>
       <Link
         id={id}
-        className={`
-          flex
-          justify-center
-          items-center
-          border-2 
-          w-60
-          h-25
-          text-xl
-          text-white
-          bg-cover
-          bg-bottom
-          relative
-        `}
+        className={`relative flex h-25 w-60 items-center justify-center border-2 bg-cover bg-bottom text-xl text-white`}
         style={{
           backgroundImage: `url(${imageUrl})`,
         }}
         to={`/game/${id}`}
       >
-        <div className={`
-          absolute
-          inset-0
-          size-full
-          backdrop-brightness-50
-        `}>
-        </div>
+        <div
+          className={`absolute inset-0 size-full backdrop-brightness-50`}
+        ></div>
         <p className={`z-1`}>{mapName}</p>
       </Link>
     </>
@@ -42,34 +26,10 @@ function ChooseMap() {
   const illustrations = useOutletContext();
   return (
     <div
-      className={`
-      flex
-      flex-col
-      justify-start
-      items-center
-      gap-2
-      h-screen
-      pt-9
-    `}
+      className={`flex h-screen flex-col items-center justify-start gap-2 pt-9`}
     >
-      <h1
-        className={`
-        m-5
-        text-3xl 
-        text-center
-        `}
-      >
-        Choose A Map
-      </h1>
-      <ul
-        className={`
-          flex
-          flex-col
-          justify-evenly
-          items-center
-          h-2/3
-        `}
-      >
+      <h1 className={`m-5 text-center text-3xl`}>Choose A Map</h1>
+      <ul className={`flex h-2/3 flex-col items-center justify-evenly`}>
         {illustrations.map((illustration) => {
           return (
             <li key={illustration.id}>
@@ -83,14 +43,7 @@ function ChooseMap() {
         })}
       </ul>
       <Link
-        className={`
-          flex
-          justify-center
-          items-center
-          border-2
-          w-30
-          h-10
-        `}
+        className={`flex h-10 w-30 items-center justify-center border-2`}
         to={"/"}
       >
         Main Menu
@@ -100,7 +53,7 @@ function ChooseMap() {
 }
 
 MapButton.propTypes = {
-  id: PropTypes.string, 
+  id: PropTypes.string,
   mapName: PropTypes.string,
   imageUrl: PropTypes.string,
 };

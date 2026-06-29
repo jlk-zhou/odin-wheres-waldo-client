@@ -6,20 +6,7 @@ function MenuItem({ to, content }) {
   return (
     <Link
       to={to}
-      className={`
-        flex
-        items-center 
-        justify-center
-        border-2 
-        w-50 
-        h-15
-        text-2xl 
-        text-blue-600 
-        underline 
-        hover:text-blue-800 
-        transition-colors 
-        duration-200 
-      `}
+      className={`flex h-15 w-50 items-center justify-center border-2 text-2xl text-blue-600 underline transition-colors duration-200 hover:text-blue-800`}
     >
       {content}
     </Link>
@@ -29,34 +16,10 @@ function MenuItem({ to, content }) {
 function MainMenu() {
   return (
     <div
-      className={`
-        h-screen
-        flex 
-        pt-15 
-        flex-col 
-        justify-start 
-        items-center 
-        gap-5
-      `}
+      className={`flex h-screen flex-col items-center justify-start gap-5 pt-15`}
     >
-      <h1
-        className={`
-        m-5 
-        text-5xl 
-        text-center
-      `}
-      >
-        Where&apos;s Waldo?
-      </h1>
-      <ul
-        className={`
-        flex 
-        flex-col 
-        justify-evenly 
-        items-center 
-        h-1/2
-      `}
-      >
+      <h1 className={`m-5 text-center text-5xl`}>Where&apos;s Waldo?</h1>
+      <ul className={`flex h-1/2 flex-col items-center justify-evenly`}>
         <li>
           <MenuItem to={"/choose-map"} content={"Start Game"} />
         </li>
