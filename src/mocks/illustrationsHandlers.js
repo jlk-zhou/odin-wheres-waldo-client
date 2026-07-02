@@ -52,4 +52,12 @@ export const illustrationsHandlers = [
       },
     ]);
   }),
+
+  http.get("/illustrations/:illustrationId/artist", () => {
+    return HttpResponse.json({
+      id: "d9dcb9aa-c402-475f-9b82-23264cba2bdb",
+      name: "Egor Klyuchnyk",
+      website: "https://chekavo.artstation.com/",
+    });
+  }),
 ];

@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 
 import { useLoaderData, useOutletContext, useParams } from "react-router";
-import MainGameArea from "./MainGameArea";
-import Result from "./Result";
-import FindTheseCharacters from "./PreGame";
+import PreGame from "./game-stages/PreGame";
+import DuringGame from "./game-stages/DuringGame";
+import PostGame from "./game-stages/PostGame";
 
 function Game() {
-  const [gameState, setGameState] = useState("pre");
+  const [gameState, setGameState] = useState("post");
   const handleClosePreGame = () => {
     setGameState("during");
   };
@@ -16,20 +16,24 @@ function Game() {
     (illustration) => (illustration.id = params.illustrationId),
   );
 
-  const characters = useLoaderData();
+  const result = useLoaderData();
+  const characters = result.characters; 
+  const artist = result.artist; 
+
+  console.log(gameState); 
 
   return (
     <div className={`relative h-screen`}>
       {gameState === "pre" && (
-        <FindTheseCharacters
+        <PreGame
           characters={characters}
           onClick={handleClosePreGame}
         />
       )}
       {gameState === "during" && (
-        <MainGameArea characters={characters} illustration={illustration} />
+        <DuringGame characters={characters} artist={artist} illustration={illustration} />
       )}
-      {gameState === "result" && <Result />}
+      {gameState === "post" && <PostGame />}
     </div>
   );
 }

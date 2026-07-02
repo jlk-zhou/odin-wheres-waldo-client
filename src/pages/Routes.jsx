@@ -1,7 +1,7 @@
 import React from "react";
 import MainMenu from "./main-menu/MainMenu";
 import ChooseMap from "./choose-map/ChooseMap";
-import Game from "./game/components/Game";
+import Game from "./game/Game";
 import LeaderBoard from "./leader-board/LeaderBoard";
 import HowTo from "./how-to/HowTo";
 
@@ -9,7 +9,7 @@ import Loading from "./loading/Loading";
 import RootErrorBoundary from "./errors/RootErrorBoundary";
 
 import getIllustrations from "../api/getIllustrations";
-import getCharacters from "../api/getCharacters";
+import getIllustrationDetails from "../api/getIllustrationDetails";
 import Root from "./root/Root";
 import getRecords from "../api/getRecords";
 
@@ -31,7 +31,7 @@ const routes = [
       },
       {
         path: "/game/:illustrationId",
-        loader: getCharacters, 
+        loader: getIllustrationDetails, 
         Component: Game,
       },
       {

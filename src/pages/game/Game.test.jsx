@@ -29,11 +29,11 @@ describe("Game Page", () => {
     });
     expect(findCharactersText).toBeInTheDocument();
 
-    const goButton = screen.getByRole("button", { name: /go/i });
+    const goButton = await screen.findByRole("button", { name: /go/i });
     await user.click(goButton);
 
-    const mainGameArea = await screen.getByAltText("RoboTown");
-    expect(mainGameArea).toBeInTheDocument();
+    const duringGame = await screen.getByAltText("RoboTown");
+    expect(duringGame).toBeInTheDocument();
   });
 
   it("displays a found status bar for characters", async () => {
@@ -49,11 +49,20 @@ describe("Game Page", () => {
 
   it("displays a stopwatch", async () => {
     const user = userEvent.setup();
-    const goButton = screen.getByRole("button", { name: /go/i });
+    const goButton = await screen.findByRole("button", { name: /go/i });
     await user.click(goButton);
 
     const stopwatch = screen.getByText(/^\d\d:\d\d:\d\d$/);
     expect(stopwatch).toBeInTheDocument();
+  });
+
+  it("displays a section for artist credit", async () => {
+    const user = userEvent.setup();
+    const goButton = await screen.findByRole("button", { name: /go/i });
+    await user.click(goButton);
+
+    const artistName = screen.getByText(/(artist|artwork)/i);
+    expect(artistName).toBeInTheDocument();
   });
 });
 
@@ -71,7 +80,7 @@ describe("Game Mechanisms", () => {
 
     await user.click(chooseMapButton);
 
-    const goButton = screen.getByRole("button", { name: /go/i });
+    const goButton = await screen.findByRole("button", { name: /go/i });
     await user.click(goButton);
   });
 
@@ -80,15 +89,15 @@ describe("Game Mechanisms", () => {
 
     // Click on the map to pretend to "find Waldo"
     const mapImage = await screen.findByAltText("RoboTown");
-    const mainGameArea = mapImage.closest("div");
-    await user.click(mainGameArea);
+    const duringGame = mapImage.closest("div");
+    await user.click(duringGame);
 
     // A menu should appear for identifying the character meant to be found
     const characterList = screen.getAllByAltText(/choose-/i);
     characterList.forEach((character) => expect(character).toBeInTheDocument());
 
     // Clicking on the main game area should toggle off the character list
-    await user.click(mainGameArea);
+    await user.click(duringGame);
 
     const characterListOff = screen.queryAllByAltText(/choose-/i);
     expect(characterListOff).toHaveLength(0);
@@ -99,8 +108,8 @@ describe("Game Mechanisms", () => {
 
     // Again, make the character list appear
     const mapImage = await screen.findByAltText("RoboTown");
-    const mainGameArea = mapImage.closest("div");
-    await user.click(mainGameArea);
+    const duringGame = mapImage.closest("div");
+    await user.click(duringGame);
     const characterList = screen.getAllByAltText(/choose-/i);
     characterList.forEach((character) => expect(character).toBeInTheDocument());
 
