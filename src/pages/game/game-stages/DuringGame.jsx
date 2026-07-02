@@ -21,18 +21,21 @@ function DuringGame({
     width: illustration.widthPx,
     height: illustration.heightPx,
   };
-  const { target, position, selectorsOn, handleClick } =
+  const { target, position, selectorsOn, handleToggle, handleSelection } =
     useToggleCharacterSelector(mapDimension);
 
   return (
     <div className={`relative`}>
-      <CharactersStatusBar characters={characters} goToNextState={goToNextState}/>
+      <CharactersStatusBar
+        characters={characters}
+        goToNextState={goToNextState}
+      />
       <img
         className={`top-0 w-screen`}
         id="game-map"
         src={illustration.resourceUrl}
         alt={illustration.name}
-        onClick={handleClick}
+        onClick={handleToggle}
       />
       {selectorsOn && (
         <CharacterSelectionButton
@@ -40,7 +43,7 @@ function DuringGame({
           characters={characters}
           target={target}
           position={position}
-          onClick={handleClick}
+          handleSelection={handleSelection}
         />
       )}
       <div className={`sticky bottom-0`}>
@@ -66,10 +69,10 @@ DuringGame.propTypes = {
   characters: PropTypes.array,
   artist: PropTypes.object,
   illustration: PropTypes.object,
-  totalSeconds: PropTypes.number, 
-  milliseconds: PropTypes.number, 
-  startStopwatch: PropTypes.func, 
-  goToNextState: PropTypes.func
+  totalSeconds: PropTypes.number,
+  milliseconds: PropTypes.number,
+  startStopwatch: PropTypes.func,
+  goToNextState: PropTypes.func,
 };
 
 export default DuringGame;

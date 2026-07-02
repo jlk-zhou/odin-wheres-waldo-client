@@ -1,20 +1,17 @@
 import PropTypes from "prop-types";
-import getFoundCharacter from "../../../api/getFoundCharacter";
 
-function SelectionButton({ icon, name, id, illustration, target }) {
-  const handleClick = async () => {
-    const found = await getFoundCharacter(illustration.id, id, target);
-    console.log(found);
-  };
+function SelectionButton({ character, illustrationId, handleSelection }) {
   return (
     <button
-      onClick={handleClick}
+      onClick={handleSelection}
       className={`relative flex h-full w-full cursor-pointer items-center border-2`}
+      data-character-id={character.id}
+      data-illustration-id={illustrationId}
     >
       <div
         className={`absolute inset-0 -z-1 size-full backdrop-brightness-50`}
       ></div>
-      <img className={`m-2 size-15`} src={icon} alt={`choose-${name}`} />
+      <img className={`m-2 size-15`} src={character.imageUrl} alt={`choose-${character.name}`} />
     </button>
   );
 }
@@ -23,8 +20,7 @@ export default function CharacterSelectionButtons({
   illustration,
   characters,
   position,
-  onClick,
-  target,
+  handleSelection,
 }) {
   return (
     <div
@@ -42,13 +38,11 @@ export default function CharacterSelectionButtons({
       >
         {characters.map((character) => {
           return (
-            <li className={`grow`} key={character.id} onClick={onClick}>
+            <li className={`grow`} key={character.id}>
               <SelectionButton
-                icon={character.imageUrl}
-                illustration={illustration}
-                name={character.name}
-                id={character.id}
-                target={target}
+                character={character}
+                illustrationId={illustration.id}
+                handleSelection={handleSelection}
               />
             </li>
           );
@@ -59,11 +53,9 @@ export default function CharacterSelectionButtons({
 }
 
 SelectionButton.propTypes = {
-  icon: PropTypes.string,
-  name: PropTypes.string,
-  id: PropTypes.string,
-  illustration: PropTypes.object, 
-  target: PropTypes.object,
+  character: PropTypes.object, 
+  illustrationId: PropTypes.string, 
+  handleSelection: PropTypes.func,
 };
 
 CharacterSelectionButtons.propTypes = {
@@ -72,4 +64,5 @@ CharacterSelectionButtons.propTypes = {
   illustration: PropTypes.object,
   onClick: PropTypes.func,
   target: PropTypes.object,
+  handleSelection: PropTypes.func,
 };
