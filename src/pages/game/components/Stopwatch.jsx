@@ -1,6 +1,6 @@
 import { useStopwatch } from "react-timer-hook";
 
-export default function Stopwatch() {
+export default function Stopwatch({ totalSeconds, milliseconds, startStopwatch }) {
   const { seconds, minutes } = useStopwatch({
     autoStart: true,
     interval: 1000,

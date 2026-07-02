@@ -1,22 +1,10 @@
 import PropTypes from "prop-types";
+import getFoundCharacter from "../../../api/getFoundCharacter";
 
-function SelectionButton({ name, id, icon, coordinates, illustration }) {
-  const handleClick = async (event) => {
-    const mapElement = event.currentTarget.previousElementSibling; 
-    const clickedCoordinates = {
-      x:
-        event.pageX, 
-      y:
-        event.pageY
-    };
-    // const found = await getFoundCharacter(
-    //   illustration.id,
-    //   id,
-    //   clickedCoordinates,
-    // );
-    console.log(mapElement); 
-    console.log(clickedCoordinates);
-    // console.log(found);
+function SelectionButton({ icon, name, id, illustration, target }) {
+  const handleClick = async () => {
+    const found = await getFoundCharacter(illustration.id, id, target);
+    console.log(found);
   };
   return (
     <button
@@ -32,17 +20,18 @@ function SelectionButton({ name, id, icon, coordinates, illustration }) {
 }
 
 export default function CharacterSelectionButtons({
-  characters,
-  coordinates,
   illustration,
+  characters,
+  position,
   onClick,
+  target,
 }) {
   return (
     <div
       className={`absolute z-2 text-white`}
       style={{
-        left: `${coordinates.x}px`,
-        top: `${coordinates.y}px`,
+        left: `${position.x}px`,
+        top: `${position.y}px`,
       }}
     >
       <ul
@@ -55,11 +44,11 @@ export default function CharacterSelectionButtons({
           return (
             <li className={`grow`} key={character.id} onClick={onClick}>
               <SelectionButton
-                name={character.name}
-                id={character.id}
                 icon={character.imageUrl}
                 illustration={illustration}
-                coordinates={coordinates}
+                name={character.name}
+                id={character.id}
+                target={target}
               />
             </li>
           );
@@ -70,15 +59,17 @@ export default function CharacterSelectionButtons({
 }
 
 SelectionButton.propTypes = {
-  name: PropTypes.string,
-  id: PropTypes.string, 
   icon: PropTypes.string,
-  coordinates: PropTypes.object,
+  name: PropTypes.string,
+  id: PropTypes.string,
+  illustration: PropTypes.object, 
+  target: PropTypes.object,
 };
 
 CharacterSelectionButtons.propTypes = {
   characters: PropTypes.array,
-  coordinates: PropTypes.object,
-  illustration: PropTypes.object, 
-  onClick: PropTypes.func.isRequired,
+  position: PropTypes.object,
+  illustration: PropTypes.object,
+  onClick: PropTypes.func,
+  target: PropTypes.object,
 };

@@ -1,37 +1,42 @@
-import React, { useState } from "react";
+import React from "react";
 
 import { useLoaderData, useOutletContext, useParams } from "react-router";
 import PreGame from "./game-stages/PreGame";
 import DuringGame from "./game-stages/DuringGame";
 import PostGame from "./game-stages/PostGame";
+import useGameState from "./hooks/useGameState";
+import { useStopwatch } from "react-timer-hook";
 
 function Game() {
-  const [gameState, setGameState] = useState("post");
-  const handleClosePreGame = () => {
-    setGameState("during");
-  };
+  // States and hooks
+  const { gameState, goToNextState } = useGameState();
+  const { totalSeconds, milliseconds, start } = useStopwatch({ interval: 100 });
 
+  // Data and props
+  const result = useLoaderData();
+  const characters = result.characters;
+  const artist = result.artist;
   const params = useParams();
   const illustration = useOutletContext().find(
     (illustration) => (illustration.id = params.illustrationId),
   );
 
-  const result = useLoaderData();
-  const characters = result.characters; 
-  const artist = result.artist; 
-
-  console.log(gameState); 
-
+  // Component Composition
   return (
     <div className={`relative h-screen`}>
       {gameState === "pre" && (
-        <PreGame
-          characters={characters}
-          onClick={handleClosePreGame}
-        />
+        <PreGame characters={characters} onClick={goToNextState} />
       )}
       {gameState === "during" && (
-        <DuringGame characters={characters} artist={artist} illustration={illustration} />
+        <DuringGame
+          illustration={illustration}
+          characters={characters}
+          artist={artist}
+          totalSeconds={totalSeconds}
+          milliseconds={milliseconds}
+          startStopwatch={start}
+          goToNextState={goToNextState}
+        />
       )}
       {gameState === "post" && <PostGame />}
     </div>

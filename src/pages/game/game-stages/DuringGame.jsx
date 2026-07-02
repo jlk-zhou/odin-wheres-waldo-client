@@ -1,24 +1,32 @@
 import PropTypes from "prop-types";
 import React from "react";
 import { Link } from "react-router";
-import useToggleVisibility from "../hooks/useToggleVisibility";
+import useToggleCharacterSelector from "../hooks/useToggleCharacterSelector";
 import Stopwatch from "../components/Stopwatch";
 import CharactersStatusBar from "../components/CharactersStatusBar";
 import ArtistCredit from "../components/ArtistCredit";
-import CharacterSelectionButton from "../components/CharacterSelectionButtons"
+import CharacterSelectionButton from "../components/CharacterSelectionButtons";
 
-function DuringGame({ characters, artist, illustration }) {
-  const dimension = {
-    x: illustration.widthPx,
-    y: illustration.heightPx,
+function DuringGame({
+  illustration,
+  characters,
+  artist,
+  totalSeconds,
+  milliseconds,
+  startStopwatch,
+  goToNextState,
+}) {
+  // States and hooks
+  const mapDimension = {
+    width: illustration.widthPx,
+    height: illustration.heightPx,
   };
-
-  const { coordinates, isVisible, handleClick } =
-    useToggleVisibility(dimension);
+  const { target, position, selectorsOn, handleClick } =
+    useToggleCharacterSelector(mapDimension);
 
   return (
     <div className={`relative`}>
-      <CharactersStatusBar characters={characters} />
+      <CharactersStatusBar characters={characters} goToNextState={goToNextState}/>
       <img
         className={`top-0 w-screen`}
         id="game-map"
@@ -26,16 +34,21 @@ function DuringGame({ characters, artist, illustration }) {
         alt={illustration.name}
         onClick={handleClick}
       />
-      {isVisible && (
+      {selectorsOn && (
         <CharacterSelectionButton
-          characters={characters}
-          coordinates={coordinates}
           illustration={illustration}
+          characters={characters}
+          target={target}
+          position={position}
           onClick={handleClick}
         />
       )}
       <div className={`sticky bottom-0`}>
-        <Stopwatch />
+        <Stopwatch
+          totalSeconds={totalSeconds}
+          milliseconds={milliseconds}
+          startStopwatch={startStopwatch}
+        />
         <Link
           className={`absolute right-4 bottom-5 flex h-12 w-25 items-center justify-center border-2 text-white`}
           to={"/"}
@@ -53,6 +66,10 @@ DuringGame.propTypes = {
   characters: PropTypes.array,
   artist: PropTypes.object,
   illustration: PropTypes.object,
+  totalSeconds: PropTypes.number, 
+  milliseconds: PropTypes.number, 
+  startStopwatch: PropTypes.func, 
+  goToNextState: PropTypes.func
 };
 
 export default DuringGame;
