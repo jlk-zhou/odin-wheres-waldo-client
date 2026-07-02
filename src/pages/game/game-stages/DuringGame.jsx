@@ -12,8 +12,6 @@ function DuringGame({
   characters,
   artist,
   totalSeconds,
-  milliseconds,
-  startStopwatch,
   goToNextState,
 }) {
   // States and hooks
@@ -49,8 +47,6 @@ function DuringGame({
       <div className={`sticky bottom-0`}>
         <Stopwatch
           totalSeconds={totalSeconds}
-          milliseconds={milliseconds}
-          startStopwatch={startStopwatch}
         />
         <Link
           className={`absolute right-4 bottom-5 flex h-12 w-25 items-center justify-center border-2 text-white`}

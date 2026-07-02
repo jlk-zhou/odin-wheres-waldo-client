@@ -9,8 +9,8 @@ import { useStopwatch } from "react-timer-hook";
 
 function Game() {
   // States and hooks
-  const { gameState, goToNextState } = useGameState();
-  const { totalSeconds, milliseconds, start } = useStopwatch({ interval: 100 });
+  const { totalSeconds, start, pause } = useStopwatch({ autoStart: false, interval: 20 });
+  const { gameState, goToNextState } = useGameState(start, pause);
 
   // Data and props
   const result = useLoaderData();
@@ -33,8 +33,6 @@ function Game() {
           characters={characters}
           artist={artist}
           totalSeconds={totalSeconds}
-          milliseconds={milliseconds}
-          startStopwatch={start}
           goToNextState={goToNextState}
         />
       )}
