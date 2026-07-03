@@ -1,3 +1,4 @@
+import React from "react"; 
 import PropTypes from "prop-types";
 
 function SelectionButton({ character, illustrationId, handleSelection }) {
@@ -59,10 +60,8 @@ SelectionButton.propTypes = {
 };
 
 CharacterSelectionButtons.propTypes = {
+  illustration: PropTypes.object,
   characters: PropTypes.array,
   position: PropTypes.object,
-  illustration: PropTypes.object,
-  onClick: PropTypes.func,
-  target: PropTypes.object,
   handleSelection: PropTypes.func,
 };

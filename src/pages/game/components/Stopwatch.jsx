@@ -1,3 +1,4 @@
+import React from "react"; 
 import PropTypes from "prop-types";
 
 export default function Stopwatch({ totalSeconds }) {
@@ -16,6 +17,4 @@ export default function Stopwatch({ totalSeconds }) {
 
 Stopwatch.propTypes = {
   totalSeconds: PropTypes.number,
-  milliseconds: PropTypes.number,
-  startStopwatch: PropTypes.func,
 };

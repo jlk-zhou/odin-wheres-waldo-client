@@ -1,3 +1,5 @@
+import React from "react"; 
+
 export default function NewRecordForm() {
   return (
     <div className={`m-4 text-center`}>

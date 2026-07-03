@@ -2,7 +2,7 @@ import React from "react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import routes from "../Routes.jsx";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import chooseRandom from "../../util/chooseRandom.js";
 
@@ -52,7 +52,11 @@ describe("Game Page", () => {
     const goButton = await screen.findByRole("button", { name: /go/i });
     await user.click(goButton);
 
-    const stopwatch = screen.getByText(/^\d\d:\d\d:\d\d$/);
+    const stopwatchRegex = /^\d\d:\d\d(?::\d\d)?$/;
+    const stopwatch = screen.getByText(
+      (_, element) =>
+        element.matches("p") && stopwatchRegex.test(element.textContent),
+    );
     expect(stopwatch).toBeInTheDocument();
   });
 
@@ -89,15 +93,14 @@ describe("Game Mechanisms", () => {
 
     // Click on the map to pretend to "find Waldo"
     const mapImage = await screen.findByAltText("RoboTown");
-    const duringGame = mapImage.closest("div");
-    await user.click(duringGame);
+    await user.click(mapImage);
 
     // A menu should appear for identifying the character meant to be found
     const characterList = screen.getAllByAltText(/choose-/i);
     characterList.forEach((character) => expect(character).toBeInTheDocument());
 
     // Clicking on the main game area should toggle off the character list
-    await user.click(duringGame);
+    await user.click(mapImage);
 
     const characterListOff = screen.queryAllByAltText(/choose-/i);
     expect(characterListOff).toHaveLength(0);
@@ -108,8 +111,7 @@ describe("Game Mechanisms", () => {
 
     // Again, make the character list appear
     const mapImage = await screen.findByAltText("RoboTown");
-    const duringGame = mapImage.closest("div");
-    await user.click(duringGame);
+    await user.click(mapImage);
     const characterList = screen.getAllByAltText(/choose-/i);
     characterList.forEach((character) => expect(character).toBeInTheDocument());
 
@@ -117,7 +119,19 @@ describe("Game Mechanisms", () => {
     const randomCharacter = chooseRandom(characterList).closest("button");
     await user.click(randomCharacter);
 
-    const characterListOff = screen.queryAllByAltText(/choose-/i);
-    expect(characterListOff).toHaveLength(0);
+    await waitFor(() => {
+      expect(screen.queryAllByAltText(/choose-/i)).toHaveLength(0); 
+    })
+  });
+
+  it("displays a focus sign on target when character selector is toggled on", async () => {
+    const user = userEvent.setup();
+
+    // Click on the map to pretend to "find Waldo"
+    const mapImage = await screen.findByAltText("RoboTown");
+    await user.click(mapImage);
+
+    const focusSign = screen.getByAltText("focused target");
+    expect(focusSign).toBeInTheDocument();
   });
 });

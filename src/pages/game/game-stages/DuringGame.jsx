@@ -62,12 +62,10 @@ function DuringGame({
 }
 
 DuringGame.propTypes = {
+  illustration: PropTypes.object,
   characters: PropTypes.array,
   artist: PropTypes.object,
-  illustration: PropTypes.object,
   totalSeconds: PropTypes.number,
-  milliseconds: PropTypes.number,
-  startStopwatch: PropTypes.func,
   goToNextState: PropTypes.func,
 };
 
