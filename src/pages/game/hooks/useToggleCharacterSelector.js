@@ -1,5 +1,4 @@
 import { useState } from "react";
-import getFoundCharacter from "../../../api/getFoundCharacter";
 
 export default function useToggleCharacterSelector(mapDimension, initialVisibility = false) {
   // Target is the pixel coordinate used to find the character
@@ -50,14 +49,5 @@ export default function useToggleCharacterSelector(mapDimension, initialVisibili
     setSelectorsOn(selectorsOn ? false : true);
   };
 
-  const handleSelection = async (event) => {
-    event.stopPropagation(); 
-    const illustrationId = event.currentTarget.dataset.illustrationId; 
-    const characterId = event.currentTarget.dataset.characterId; 
-    const found = await getFoundCharacter(illustrationId, characterId, target);
-    console.log(found); 
-    setSelectorsOn(false); 
-  }
-
-  return { target, position, selectorsOn, handleToggle, handleSelection };
+  return { target, position, selectorsOn, setSelectorsOn, handleToggle };
 }

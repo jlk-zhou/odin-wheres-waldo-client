@@ -6,6 +6,7 @@ import Stopwatch from "../components/Stopwatch";
 import CharactersStatusBar from "../components/CharactersStatusBar";
 import ArtistCredit from "../components/ArtistCredit";
 import CharacterSelectionButton from "../components/CharacterSelectionButtons";
+import useCharacterFoundStatus from "../hooks/useCharacterFoundStatus";
 
 function DuringGame({
   illustration,
@@ -19,13 +20,16 @@ function DuringGame({
     width: illustration.widthPx,
     height: illustration.heightPx,
   };
-  const { target, position, selectorsOn, handleToggle, handleSelection } =
+  const { target, position, selectorsOn, setSelectorsOn, handleToggle } =
     useToggleCharacterSelector(mapDimension);
+  const { charactersFoundStatus, foundDisplay, handleSelection } =
+    useCharacterFoundStatus(characters, target, setSelectorsOn);
 
   return (
     <div className={`relative`}>
       <CharactersStatusBar
         characters={characters}
+        charactersFoundStatus={charactersFoundStatus}
         goToNextState={goToNextState}
       />
       <img
@@ -41,13 +45,12 @@ function DuringGame({
           characters={characters}
           target={target}
           position={position}
+          foundDisplay={foundDisplay}
           handleSelection={handleSelection}
         />
       )}
       <div className={`sticky bottom-0`}>
-        <Stopwatch
-          totalSeconds={totalSeconds}
-        />
+        <Stopwatch totalSeconds={totalSeconds} />
         <Link
           className={`absolute right-4 bottom-5 flex h-12 w-25 items-center justify-center border-2 text-white`}
           to={"/"}
