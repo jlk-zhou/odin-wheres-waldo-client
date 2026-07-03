@@ -131,7 +131,7 @@ describe("Game Mechanisms", () => {
     const mapImage = await screen.findByAltText("RoboTown");
     await user.click(mapImage);
 
-    const focusSign = screen.getByAltText("focused target");
+    const focusSign = screen.getByTitle("focused target");
     expect(focusSign).toBeInTheDocument();
   });
 });

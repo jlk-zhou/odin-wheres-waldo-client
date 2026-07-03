@@ -29,7 +29,7 @@ function DuringGame({
         goToNextState={goToNextState}
       />
       <img
-        className={`top-0 w-screen`}
+        className={`top-0 w-screen cursor-pointer`}
         id="game-map"
         src={illustration.resourceUrl}
         alt={illustration.name}
