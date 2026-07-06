@@ -1,6 +1,5 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { RiFocus3Line } from "react-icons/ri";
 
 function SelectionButton({ character, illustrationId, handleSelection }) {
   return (
@@ -22,31 +21,14 @@ function SelectionButton({ character, illustrationId, handleSelection }) {
   );
 }
 
-function TargetCursor({ target, illustration }) {
-  return (
-    <>
-      <RiFocus3Line
-        title="focused target"
-        className={`absolute fill-white -translate-x-1/2 -translate-y-1/2 scale-200`}
-        style={{
-          left: `${target.x / illustration.widthPx * 100}%`,
-          top: `${target.y / illustration.heightPx * 100}%`,
-        }}
-      />
-    </>
-  );
-}
-
 export default function CharacterSelectionButtons({
   illustration,
   characters,
-  target,
   position,
   handleSelection,
 }) {
   return (
     <>
-      <TargetCursor target={target} illustration={illustration} />
       <div
         className={`absolute z-2 text-white`}
         style={{
@@ -83,15 +65,11 @@ SelectionButton.propTypes = {
   handleSelection: PropTypes.func,
 };
 
-TargetCursor.propTypes = {
-  target: PropTypes.object,
-  illustration: PropTypes.object 
-}
-
 CharacterSelectionButtons.propTypes = {
   illustration: PropTypes.object,
   characters: PropTypes.array,
   target: PropTypes.object,
   position: PropTypes.object,
+  foundDisplay: PropTypes.oneOfType([null, PropTypes.bool, PropTypes.string]),
   handleSelection: PropTypes.func,
 };

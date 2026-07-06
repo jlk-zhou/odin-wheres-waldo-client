@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router";
 import useToggleCharacterSelector from "../hooks/useToggleCharacterSelector";
 import Stopwatch from "../components/Stopwatch";
@@ -7,6 +7,7 @@ import CharactersStatusBar from "../components/CharactersStatusBar";
 import ArtistCredit from "../components/ArtistCredit";
 import CharacterSelectionButton from "../components/CharacterSelectionButtons";
 import useCharacterFoundStatus from "../hooks/useCharacterFoundStatus";
+import TargetCursor from "../components/TargetCursor";
 
 function DuringGame({
   illustration,
@@ -16,14 +17,19 @@ function DuringGame({
   goToNextState,
 }) {
   // States and hooks
+  const [foundDisplay, setFoundDisplay] = useState(null);
   const mapDimension = {
     width: illustration.widthPx,
     height: illustration.heightPx,
   };
   const { target, position, selectorsOn, setSelectorsOn, handleToggle } =
-    useToggleCharacterSelector(mapDimension);
-  const { charactersFoundStatus, foundDisplay, handleSelection } =
-    useCharacterFoundStatus(characters, target, setSelectorsOn);
+    useToggleCharacterSelector(mapDimension, foundDisplay, setFoundDisplay);
+  const { charactersFoundStatus, handleSelection } = useCharacterFoundStatus(
+    characters,
+    target,
+    setSelectorsOn,
+    setFoundDisplay,
+  );
 
   return (
     <div className={`relative`}>
@@ -38,6 +44,11 @@ function DuringGame({
         src={illustration.resourceUrl}
         alt={illustration.name}
         onClick={handleToggle}
+      />
+      <TargetCursor
+        target={target}
+        illustration={illustration}
+        foundDisplay={foundDisplay}
       />
       {selectorsOn && (
         <CharacterSelectionButton

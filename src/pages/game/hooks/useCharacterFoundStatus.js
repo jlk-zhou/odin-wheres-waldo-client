@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useState } from "react"; 
 import getFoundCharacter from "../../../api/getFoundCharacter";
 
 export default function useCharacterFoundStatus(
   characters,
   target,
   setSelectorsOn,
+  setFoundDisplay
 ) {
   const initialFoundStatus = characters.map((character) => ({
     id: character.id,
@@ -13,7 +14,6 @@ export default function useCharacterFoundStatus(
   const [charactersFoundStatus, setCharactersFoundStatus] = useState([
     ...initialFoundStatus,
   ]);
-  const [foundDisplay, setFoundDisplay] = useState(null);
 
   const handleSelection = async (event) => {
     event.stopPropagation();
@@ -52,5 +52,5 @@ export default function useCharacterFoundStatus(
     setSelectorsOn(false);
   };
 
-  return { charactersFoundStatus, foundDisplay, handleSelection };
+  return { charactersFoundStatus, handleSelection };
 }

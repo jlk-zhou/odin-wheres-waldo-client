@@ -1,6 +1,11 @@
 import { useState } from "react";
 
-export default function useToggleCharacterSelector(mapDimension, initialVisibility = false) {
+export default function useToggleCharacterSelector(
+  mapDimension,
+  foundDisplay,
+  setFoundDisplay,
+  initialVisibility = false,
+) {
   // Target is the pixel coordinate used to find the character
   const [target, setTarget] = useState({ x: 0, y: 0 });
   // Position is the raw coordinate for placing the element
@@ -46,6 +51,7 @@ export default function useToggleCharacterSelector(mapDimension, initialVisibili
       setPosition({ x: positionX, y: positionY });
     }
     // Toggles the element's visibility
+    setFoundDisplay(foundDisplay === "focused" ? null : "focused");
     setSelectorsOn(selectorsOn ? false : true);
   };
 
