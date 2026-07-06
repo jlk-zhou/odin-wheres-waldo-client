@@ -19,7 +19,7 @@ export default function TargetCursor({ target, illustration, foundDisplay }) {
       {foundDisplay === true && (
         <TiTick
           title="character found at target"
-          className={`absolute -translate-x-1/2 -translate-y-1/2 scale-200 fill-white`}
+          className={`absolute -translate-x-1/2 -translate-y-1/2 scale-400 fill-green-700 animate-fade-out`}
           style={{
             left: `${(target.x / illustration.widthPx) * 100}%`,
             top: `${(target.y / illustration.heightPx) * 100}%`,
@@ -29,7 +29,7 @@ export default function TargetCursor({ target, illustration, foundDisplay }) {
       {foundDisplay === false && (
         <ImCross
           title="character not found at target"
-          className={`absolute -translate-x-1/2 -translate-y-1/2 scale-200 fill-white`}
+          className={`animate-fade-out absolute -translate-x-1/2 -translate-y-1/2 scale-200 fill-red-700`}
           style={{
             left: `${(target.x / illustration.widthPx) * 100}%`,
             top: `${(target.y / illustration.heightPx) * 100}%`,
