@@ -31,6 +31,15 @@ function DuringGame({
     setFoundDisplay,
   );
 
+  // Props and data
+  const foundCharacters = characters.filter((currentCharacter) => {
+    const currentCharacterStatus = charactersFoundStatus.find(
+      (character) => character.id === currentCharacter.id,
+    );
+    const found = currentCharacterStatus.found
+    return !found;
+  });
+
   return (
     <div className={`relative`}>
       <CharactersStatusBar
@@ -53,7 +62,7 @@ function DuringGame({
       {selectorsOn && (
         <CharacterSelectionButton
           illustration={illustration}
-          characters={characters}
+          characters={foundCharacters}
           target={target}
           position={position}
           foundDisplay={foundDisplay}

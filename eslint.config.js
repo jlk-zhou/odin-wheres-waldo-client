@@ -24,9 +24,9 @@ export default defineConfig([
     },
     settings: {
       react: {
-        version: "18", 
-      }
-    }
+        version: "18",
+      },
+    },
   },
   reactPlugin.configs.flat["jsx-runtime"],
 ]);

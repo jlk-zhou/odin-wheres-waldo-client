@@ -1,4 +1,4 @@
-import { useState } from "react"; 
+import { useState } from "react";
 import getFoundCharacter from "../../../api/getFoundCharacter";
 
 export default function useCharacterFoundStatus(
