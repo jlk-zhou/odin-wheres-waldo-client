@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
 import useToggleCharacterSelector from "../hooks/useToggleCharacterSelector";
 import Stopwatch from "../components/Stopwatch";
@@ -18,6 +18,16 @@ function DuringGame({
 }) {
   // States and hooks
   const [foundDisplay, setFoundDisplay] = useState(null);
+  // Remove target, tick and cross completely instead of merely invisible
+  useEffect(() => {
+    if (foundDisplay === true || foundDisplay === false) {
+      const timer = setTimeout(() => {
+        setFoundDisplay(null);
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [foundDisplay]);
+
   const mapDimension = {
     width: illustration.widthPx,
     height: illustration.heightPx,

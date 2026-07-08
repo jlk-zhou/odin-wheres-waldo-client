@@ -20,16 +20,6 @@ export default function useCharacterFoundStatus(
 
     // This is the character being selected
     const characterId = event.currentTarget.dataset.characterId;
-    const character = charactersFoundStatus.find(
-      (character) => character.id === characterId,
-    );
-
-    // Toggle off character selector if character already found
-    if (character.found === true) {
-      setFoundDisplay("already");
-      setSelectorsOn(false);
-      return;
-    }
 
     // If reached here, the character has yet to be found
     const illustrationId = event.currentTarget.dataset.illustrationId;
