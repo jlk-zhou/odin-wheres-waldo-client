@@ -11,21 +11,39 @@ export default function useToggleCharacterSelector(
   // Position is the raw coordinate for placing the element
   // Position might or might not equal to target
   const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [clientPosition, setClientPosition] = useState({ x: 0, y: 0 });
+  const [pagePosition, setPagePosition] = useState({ x: 0, y: 0 });
   // Controls visibility of element
+  // TODO: Incorporate another state besides "isOn", namely, "isVisible"
   const [selectorsOn, setSelectorsOn] = useState(initialVisibility);
 
   // Threashold dimensions of element over which it gets repositioned
   // This is so that element doesn't go over viewport
   const ref = useRef(null);
-  const [width, setWidth] = useState(0);
-  const [height, setHeight] = useState(0);
 
   useLayoutEffect(() => {
     if (!selectorsOn || !ref.current) return;
-    const { width, height } = ref.current.getBoundingClientRect();
-    setWidth(width);
-    setHeight(height);
-  }, [selectorsOn, ref]);
+
+    const { width: selectorWidth, height: selectorHeight } =
+      ref.current.getBoundingClientRect();
+
+    // Position coordinates don't need to be scaled in contrast
+    let positionX;
+    if (window.innerWidth - clientPosition.x < selectorWidth) {
+      positionX = pagePosition.x - selectorWidth;
+    } else {
+      positionX = pagePosition.x;
+    }
+
+    let positionY;
+    if (window.innerHeight - clientPosition.y < selectorHeight) {
+      positionY = pagePosition.y - selectorHeight;
+    } else {
+      positionY = pagePosition.y;
+    }
+
+    setPosition({ x: positionX, y: positionY });
+  }, [clientPosition, pagePosition, selectorsOn]);
 
   // Controls what happens when the map/canvas/illustration itself is clicked
   const handleToggle = (event) => {
@@ -39,23 +57,15 @@ export default function useToggleCharacterSelector(
         (event.nativeEvent.pageY / event.target.offsetHeight) *
         mapDimension.height,
     });
+    setClientPosition({
+      x: event.clientX,
+      y: event.clientY,
+    });
+    setPagePosition({
+      x: event.nativeEvent.pageX,
+      y: event.nativeEvent.pageY,
+    });
 
-    // Position coordinates don't need to be scaled in contrast
-    let positionX;
-    if (window.innerWidth - event.clientX < width) {
-      positionX = event.nativeEvent.pageX - width;
-    } else {
-      positionX = event.nativeEvent.pageX;
-    }
-
-    let positionY;
-    if (window.innerHeight - event.clientY < height) {
-      positionY = event.nativeEvent.pageY - height;
-    } else {
-      positionY = event.nativeEvent.pageY;
-    }
-
-    setPosition({ x: positionX, y: positionY });
     // Toggles the element's visibility
     setFoundDisplay(foundDisplay === "focused" ? null : "focused");
   };
