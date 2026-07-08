@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState, useLayoutEffect } from "react";
 
 export default function useToggleCharacterSelector(
   mapDimension,
@@ -16,44 +16,49 @@ export default function useToggleCharacterSelector(
 
   // Threashold dimensions of element over which it gets repositioned
   // This is so that element doesn't go over viewport
-  const widthPx = 100;
-  const heightPx = 270;
+  const ref = useRef(null);
+  const [width, setWidth] = useState(0);
+  const [height, setHeight] = useState(0);
+
+  useLayoutEffect(() => {
+    if (!selectorsOn || !ref.current) return;
+    const { width, height } = ref.current.getBoundingClientRect();
+    setWidth(width);
+    setHeight(height);
+  }, [selectorsOn, ref]);
 
   // Controls what happens when the map/canvas/illustration itself is clicked
   const handleToggle = (event) => {
-    // Reset target and position only if turning selector from off to on
-    if (!selectorsOn) {
-      // Scale target coordinate according to map actual pixel size
-      setTarget({
-        x:
-          (event.nativeEvent.pageX / event.target.offsetWidth) *
-          mapDimension.width,
-        y:
-          (event.nativeEvent.pageY / event.target.offsetHeight) *
-          mapDimension.height,
-      });
+    setSelectorsOn(selectorsOn ? false : true);
+    // Scale target coordinate according to map actual pixel size
+    setTarget({
+      x:
+        (event.nativeEvent.pageX / event.target.offsetWidth) *
+        mapDimension.width,
+      y:
+        (event.nativeEvent.pageY / event.target.offsetHeight) *
+        mapDimension.height,
+    });
 
-      // Position coordinates don't need to be scaled in contrast
-      let positionX;
-      if (window.innerWidth - event.clientX < widthPx) {
-        positionX = event.nativeEvent.pageX - widthPx;
-      } else {
-        positionX = event.nativeEvent.pageX;
-      }
-
-      let positionY;
-      if (window.innerHeight - event.clientY < heightPx) {
-        positionY = event.nativeEvent.pageY - heightPx;
-      } else {
-        positionY = event.nativeEvent.pageY;
-      }
-
-      setPosition({ x: positionX, y: positionY });
+    // Position coordinates don't need to be scaled in contrast
+    let positionX;
+    if (window.innerWidth - event.clientX < width) {
+      positionX = event.nativeEvent.pageX - width;
+    } else {
+      positionX = event.nativeEvent.pageX;
     }
+
+    let positionY;
+    if (window.innerHeight - event.clientY < height) {
+      positionY = event.nativeEvent.pageY - height;
+    } else {
+      positionY = event.nativeEvent.pageY;
+    }
+
+    setPosition({ x: positionX, y: positionY });
     // Toggles the element's visibility
     setFoundDisplay(foundDisplay === "focused" ? null : "focused");
-    setSelectorsOn(selectorsOn ? false : true);
   };
 
-  return { target, position, selectorsOn, setSelectorsOn, handleToggle };
+  return { ref, target, position, selectorsOn, setSelectorsOn, handleToggle };
 }

@@ -1,11 +1,11 @@
-import React from "react";
+import React, { forwardRef } from "react";
 import PropTypes from "prop-types";
 
 function SelectionButton({ character, illustrationId, handleSelection }) {
   return (
     <button
       onClick={handleSelection}
-      className={`relative flex h-full w-full cursor-pointer items-center border-2`}
+      className={`relative flex size-fit cursor-pointer items-center border-2`}
       data-character-id={character.id}
       data-illustration-id={illustrationId}
     >
@@ -21,43 +21,38 @@ function SelectionButton({ character, illustrationId, handleSelection }) {
   );
 }
 
-export default function CharacterSelectionButtons({
-  illustration,
-  characters,
-  position,
-  handleSelection,
-}) {
-  return (
-    <>
-      <div
-        className={`absolute z-2 text-white`}
-        style={{
-          left: `${position.x}px`,
-          top: `${position.y}px`,
-        }}
-      >
-        <ul
-          className={`flex h-fit w-fit flex-col items-stretch justify-stretch`}
+export const CharacterSelectionButtons = forwardRef(
+  function CharacterSelectionButtons(
+    { illustration, characters, position, handleSelection },
+    ref,
+  ) {
+    return (
+      <>
+        <div
+          className={`absolute z-2 text-white`}
           style={{
-            height: "250px",
+            left: `${position.x}px`,
+            top: `${position.y}px`,
           }}
         >
-          {characters.map((character) => {
-            return (
-              <li className={`grow`} key={character.id}>
-                <SelectionButton
-                  character={character}
-                  illustrationId={illustration.id}
-                  handleSelection={handleSelection}
-                />
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </>
-  );
-}
+          <ul ref={ref} className={`flex size-fit flex-col`}>
+            {characters.map((character) => {
+              return (
+                <li className={`grow`} key={character.id}>
+                  <SelectionButton
+                    character={character}
+                    illustrationId={illustration.id}
+                    handleSelection={handleSelection}
+                  />
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </>
+    );
+  },
+);
 
 SelectionButton.propTypes = {
   character: PropTypes.object,

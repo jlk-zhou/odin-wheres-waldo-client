@@ -5,7 +5,7 @@ import useToggleCharacterSelector from "../hooks/useToggleCharacterSelector";
 import Stopwatch from "../components/Stopwatch";
 import CharactersStatusBar from "../components/CharactersStatusBar";
 import ArtistCredit from "../components/ArtistCredit";
-import CharacterSelectionButton from "../components/CharacterSelectionButtons";
+import { CharacterSelectionButtons } from "../components/CharacterSelectionButtons";
 import useCharacterFoundStatus from "../hooks/useCharacterFoundStatus";
 import TargetCursor from "../components/TargetCursor";
 
@@ -22,7 +22,7 @@ function DuringGame({
     width: illustration.widthPx,
     height: illustration.heightPx,
   };
-  const { target, position, selectorsOn, setSelectorsOn, handleToggle } =
+  const {ref, target, position, selectorsOn, setSelectorsOn, handleToggle } =
     useToggleCharacterSelector(mapDimension, foundDisplay, setFoundDisplay);
   const { charactersFoundStatus, handleSelection } = useCharacterFoundStatus(
     characters,
@@ -36,7 +36,7 @@ function DuringGame({
     const currentCharacterStatus = charactersFoundStatus.find(
       (character) => character.id === currentCharacter.id,
     );
-    const found = currentCharacterStatus.found
+    const found = currentCharacterStatus.found;
     return !found;
   });
 
@@ -60,7 +60,8 @@ function DuringGame({
         foundDisplay={foundDisplay}
       />
       {selectorsOn && (
-        <CharacterSelectionButton
+        <CharacterSelectionButtons
+          ref={ref}
           illustration={illustration}
           characters={foundCharacters}
           target={target}
