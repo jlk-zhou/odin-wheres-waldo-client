@@ -23,7 +23,7 @@ function SelectionButton({ character, illustrationId, handleSelection }) {
 
 export const CharacterSelectionButtons = forwardRef(
   function CharacterSelectionButtons(
-    { illustration, characters, position, handleSelection },
+    { illustration, characters, selectorsVisible, position, handleSelection },
     ref,
   ) {
     return (
@@ -33,6 +33,7 @@ export const CharacterSelectionButtons = forwardRef(
           style={{
             left: `${position.x}px`,
             top: `${position.y}px`,
+            visibility: selectorsVisible ? "visible": "hidden"
           }}
         >
           <ul ref={ref} className={`flex size-fit flex-col`}>
@@ -63,8 +64,7 @@ SelectionButton.propTypes = {
 CharacterSelectionButtons.propTypes = {
   illustration: PropTypes.object,
   characters: PropTypes.array,
-  target: PropTypes.object,
+  selectorsVisible: PropTypes.bool, 
   position: PropTypes.object,
-  foundDisplay: PropTypes.oneOfType([null, PropTypes.bool, PropTypes.string]),
   handleSelection: PropTypes.func,
 };

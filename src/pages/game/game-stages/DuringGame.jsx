@@ -22,8 +22,15 @@ function DuringGame({
     width: illustration.widthPx,
     height: illustration.heightPx,
   };
-  const {ref, target, position, selectorsOn, setSelectorsOn, handleToggle } =
-    useToggleCharacterSelector(mapDimension, foundDisplay, setFoundDisplay);
+  const {
+    ref,
+    target,
+    position,
+    selectorsOn,
+    selectorsVisible,
+    setSelectorsOn,
+    handleToggle,
+  } = useToggleCharacterSelector(mapDimension, foundDisplay, setFoundDisplay);
   const { charactersFoundStatus, handleSelection } = useCharacterFoundStatus(
     characters,
     target,
@@ -64,9 +71,8 @@ function DuringGame({
           ref={ref}
           illustration={illustration}
           characters={foundCharacters}
-          target={target}
+          selectorsVisible={selectorsVisible}
           position={position}
-          foundDisplay={foundDisplay}
           handleSelection={handleSelection}
         />
       )}

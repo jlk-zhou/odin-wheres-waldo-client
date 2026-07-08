@@ -4,7 +4,6 @@ export default function useToggleCharacterSelector(
   mapDimension,
   foundDisplay,
   setFoundDisplay,
-  initialVisibility = false,
 ) {
   // Target is the pixel coordinate used to find the character
   const [target, setTarget] = useState({ x: 0, y: 0 });
@@ -13,16 +12,20 @@ export default function useToggleCharacterSelector(
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [clientPosition, setClientPosition] = useState({ x: 0, y: 0 });
   const [pagePosition, setPagePosition] = useState({ x: 0, y: 0 });
+
   // Controls visibility of element
-  // TODO: Incorporate another state besides "isOn", namely, "isVisible"
-  const [selectorsOn, setSelectorsOn] = useState(initialVisibility);
+  const [selectorsOn, setSelectorsOn] = useState(false);
+  const [selectorsVisible, setSelectorsVisible] = useState(false);
 
   // Threashold dimensions of element over which it gets repositioned
   // This is so that element doesn't go over viewport
   const ref = useRef(null);
 
   useLayoutEffect(() => {
-    if (!selectorsOn || !ref.current) return;
+    if (!selectorsOn || !ref.current) {
+      setSelectorsVisible(false);
+      return;
+    }
 
     const { width: selectorWidth, height: selectorHeight } =
       ref.current.getBoundingClientRect();
@@ -43,11 +46,18 @@ export default function useToggleCharacterSelector(
     }
 
     setPosition({ x: positionX, y: positionY });
+    setSelectorsVisible(true);
   }, [clientPosition, pagePosition, selectorsOn]);
 
   // Controls what happens when the map/canvas/illustration itself is clicked
   const handleToggle = (event) => {
-    setSelectorsOn(selectorsOn ? false : true);
+    const nextSelectorsOn = !selectorsOn;
+    setSelectorsOn(nextSelectorsOn);
+
+    if (!nextSelectorsOn) {
+      setSelectorsVisible(false);
+    }
+
     // Scale target coordinate according to map actual pixel size
     setTarget({
       x:
@@ -70,5 +80,13 @@ export default function useToggleCharacterSelector(
     setFoundDisplay(foundDisplay === "focused" ? null : "focused");
   };
 
-  return { ref, target, position, selectorsOn, setSelectorsOn, handleToggle };
+  return {
+    ref,
+    target,
+    position,
+    selectorsOn,
+    selectorsVisible,
+    setSelectorsOn,
+    handleToggle,
+  };
 }
