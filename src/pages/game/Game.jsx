@@ -9,7 +9,10 @@ import { useStopwatch } from "react-timer-hook";
 
 function Game() {
   // States and hooks
-  const { totalSeconds, start, pause } = useStopwatch({ autoStart: false, interval: 20 });
+  const { totalSeconds, milliseconds, start, pause } = useStopwatch({
+    autoStart: false,
+    interval: 20,
+  });
   const { gameState, goToNextState } = useGameState(start, pause);
 
   // Data and props
@@ -36,7 +39,12 @@ function Game() {
           goToNextState={goToNextState}
         />
       )}
-      {gameState === "post" && <PostGame />}
+      {gameState === "post" && (
+        <PostGame
+          totalSeconds={totalSeconds}
+          milliseconds={milliseconds}
+        />
+      )}
     </div>
   );
 }

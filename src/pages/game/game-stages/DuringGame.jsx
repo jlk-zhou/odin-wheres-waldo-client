@@ -57,12 +57,18 @@ function DuringGame({
     return !found;
   });
 
+  const allCharactersFound = charactersFoundStatus.every(
+    (character) => character.found === true,
+  );
+  if (allCharactersFound) {
+    goToNextState(); 
+  }
+
   return (
     <div className={`relative`}>
       <CharactersStatusBar
         characters={characters}
         charactersFoundStatus={charactersFoundStatus}
-        goToNextState={goToNextState}
       />
       <img
         className={`top-0 w-screen cursor-pointer`}

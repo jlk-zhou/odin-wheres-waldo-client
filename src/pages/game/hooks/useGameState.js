@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 export default function useGameState(start, pause) {
-  const [gameState, setGameState] = useState("pre");
+  const [gameState, setGameState] = useState("post");
 
   const goToNextState = () => {
     switch (gameState) {

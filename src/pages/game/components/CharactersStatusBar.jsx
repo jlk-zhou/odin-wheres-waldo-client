@@ -1,9 +1,15 @@
-import React from "react"; 
+import React from "react";
 import PropTypes from "prop-types";
+import { TiTick } from "react-icons/ti";
 
-function StatusBarItem ({ character }) {
+function StatusBarItem({ character, found }) {
   return (
-    <div>
+    <div className={`relative`}>
+      {found && (
+        <div className={`absolute inset-0 backdrop-brightness-50`}>
+          <TiTick className={`size-full fill-green-700`} />
+        </div>
+      )}
       <img
         className={`size-15`}
         src={character.imageUrl}
@@ -13,7 +19,10 @@ function StatusBarItem ({ character }) {
   );
 }
 
-export default function CharactersStatusBar ({ characters }) {
+export default function CharactersStatusBar({
+  characters,
+  charactersFoundStatus,
+}) {
   return (
     <div className={`sticky top-4`}>
       <div
@@ -22,9 +31,12 @@ export default function CharactersStatusBar ({ characters }) {
         <div className={`absolute inset-0 -z-1 backdrop-brightness-50`}></div>
         <ul className={`z-1 flex justify-between gap-3 text-white`}>
           {characters.map((character) => {
+            const found = charactersFoundStatus.find(
+              (target) => target.id === character.id,
+            ).found;
             return (
               <li key={character.id}>
-                <StatusBarItem character={character} />
+                <StatusBarItem character={character} found={found} />
               </li>
             );
           })}
@@ -36,8 +48,10 @@ export default function CharactersStatusBar ({ characters }) {
 
 StatusBarItem.propTypes = {
   character: PropTypes.object,
+  found: PropTypes.bool,
 };
 
 CharactersStatusBar.propTypes = {
   characters: PropTypes.array,
+  charactersFoundStatus: PropTypes.array,
 };

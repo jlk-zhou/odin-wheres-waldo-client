@@ -14,6 +14,8 @@ export default function NewRecordForm() {
           id="name"
           name="name"
           placeholder="Player"
+          required
+          maxLength="30"
         />
         <button
           className={`w-fit cursor-pointer border-2 p-2 text-xl`}
