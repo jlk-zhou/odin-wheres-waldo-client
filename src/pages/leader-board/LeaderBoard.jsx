@@ -21,18 +21,22 @@ function LeaderBoard() {
       className={`flex h-screen flex-col items-center justify-start gap-2 pt-9`}
     >
       <h1 className={`m-5 text-center text-3xl`}>Leader Board</h1>
-      <ul className={`h-2/3`}>
-        {records.map((record) => {
-          return (
-            <li key={record.id}>
-              <Record
-                name={record.player.name}
-                time={formatMs(record.durationMs)}
-              />
-            </li>
-          );
-        })}
-      </ul>
+      {records ? (
+        <ul className={`h-2/3`}>
+          {records.map((record) => {
+            return (
+              <li key={record.id}>
+                <Record
+                  name={record.player.name}
+                  time={formatMs(record.durationMs)}
+                />
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p className={`h-2/3`}>There are no records yet. Be the first one!</p>
+      )}
       <Link
         className={`flex h-10 w-30 items-center justify-center border-2`}
         to={"/"}

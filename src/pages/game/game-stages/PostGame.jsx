@@ -1,10 +1,26 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Result from "../components/Result";
+import getRecords from "../../../api/getRecords";
 import NewRecordForm from "../components/NewRecordForm";
 import PostGameActions from "../components/PostGameActions";
 import PropTypes from "prop-types";
 
 export default function PostGame({ totalSeconds, milliseconds }) {
+  const durationMs = totalSeconds * 1000 + milliseconds;
+  const [newRecord, setNewRecord] = useState(false); 
+
+  useEffect(() => {
+    async function checkNewRecord() {
+      const records = await getRecords(); 
+      if (!records || records.length <= 10) setNewRecord(true); 
+      const lastRecord = records.at(10); 
+      if (durationMs < lastRecord.durationMs) {
+        setNewRecord(true); 
+      }; 
+    } 
+    checkNewRecord()
+  }, [durationMs])
+
   return (
     <div
       className={`flex h-screen flex-col items-center justify-start gap-2 pt-9`}
@@ -14,7 +30,7 @@ export default function PostGame({ totalSeconds, milliseconds }) {
       </h1>
       <div className={`flex h-2/3 flex-col items-center justify-between`}>
         <Result totalSeconds={totalSeconds} milliseconds={milliseconds} />
-        <NewRecordForm />
+        {newRecord && <NewRecordForm durationMs={durationMs} />}
         <PostGameActions />
       </div>
     </div>

@@ -11,7 +11,7 @@ function Game() {
   // States and hooks
   const { totalSeconds, milliseconds, start, pause } = useStopwatch({
     autoStart: false,
-    interval: 20,
+    interval: 1,
   });
   const { gameState, goToNextState } = useGameState(start, pause);
 
