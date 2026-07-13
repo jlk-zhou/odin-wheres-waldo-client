@@ -10,6 +10,7 @@ import useCharacterFoundStatus from "../hooks/useCharacterFoundStatus";
 import TargetCursor from "../components/TargetCursor";
 
 function DuringGame({
+  resource, 
   illustration,
   characters,
   artist,
@@ -73,7 +74,7 @@ function DuringGame({
       <img
         className={`top-0 w-screen cursor-pointer`}
         id="game-map"
-        src={illustration.resourceUrl}
+        src={resource}
         alt={illustration.name}
         onClick={handleToggle}
       />
@@ -109,6 +110,7 @@ function DuringGame({
 
 DuringGame.propTypes = {
   illustration: PropTypes.object,
+  resource: PropTypes.string, 
   characters: PropTypes.array,
   artist: PropTypes.object,
   totalSeconds: PropTypes.number,

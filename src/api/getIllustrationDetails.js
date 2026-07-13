@@ -2,6 +2,21 @@ import { baseUrl } from "./baseUrl";
 
 async function getIllustrationDetails({ params }) {
   try {
+    const illustrationResponse = await fetch(
+      `${baseUrl}/illustrations/${params.illustrationId}`,
+    );
+    const illustration = await illustrationResponse.json();
+    const resourceResponse = await fetch(illustration.resourceUrl);
+    const resourceBlob = await resourceResponse.blob();
+
+    const readResource = async () => new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result); 
+      reader.onerror = reject; 
+      reader.readAsDataURL(resourceBlob);
+    });
+    const resource = await readResource(); 
+
     const queries = new URLSearchParams();
     queries.append("n", 3);
 
@@ -25,7 +40,7 @@ async function getIllustrationDetails({ params }) {
 
     const artist = await artistResponse.json();
 
-    return { characters, artist };
+    return { resource, characters, artist };
   } catch (error) {
     console.error(error.message);
   }

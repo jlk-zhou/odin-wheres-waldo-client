@@ -62,5 +62,9 @@ export default function TargetCursor({ target, illustration, foundDisplay }) {
 TargetCursor.propTypes = {
   target: PropTypes.object,
   illustration: PropTypes.object,
-  foundDisplay: PropTypes.oneOfType([null, PropTypes.bool, PropTypes.string]),
+  foundDisplay: PropTypes.oneOfType([
+    PropTypes.bool,
+    PropTypes.string,
+    (x) => x === null,
+  ]),
 };

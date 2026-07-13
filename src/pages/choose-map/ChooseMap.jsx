@@ -36,7 +36,7 @@ function ChooseMap() {
               <MapButton
                 id={illustration.id}
                 mapName={illustration.name}
-                imageUrl={illustration.resourceUrl}
+                imageUrl={illustration.thumbnail}
               />
             </li>
           );

@@ -16,9 +16,7 @@ function Game() {
   const { gameState, goToNextState } = useGameState(start, pause);
 
   // Data and props
-  const result = useLoaderData();
-  const characters = result.characters;
-  const artist = result.artist;
+  const { resource, characters, artist } = useLoaderData();
   const params = useParams();
   const illustration = useOutletContext().find(
     (illustration) => (illustration.id = params.illustrationId),
@@ -32,6 +30,7 @@ function Game() {
       )}
       {gameState === "during" && (
         <DuringGame
+          resource={resource}
           illustration={illustration}
           characters={characters}
           artist={artist}
@@ -40,10 +39,7 @@ function Game() {
         />
       )}
       {gameState === "post" && (
-        <PostGame
-          totalSeconds={totalSeconds}
-          milliseconds={milliseconds}
-        />
+        <PostGame totalSeconds={totalSeconds} milliseconds={milliseconds} />
       )}
     </div>
   );

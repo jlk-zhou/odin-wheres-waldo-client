@@ -32,7 +32,7 @@ export default function useCharacterFoundStatus(
           ? { id: characterId, found: true }
           : { ...character };
       });
-      setCharactersFoundStatus(newFoundStatus);
+      setCharactersFoundStatus([...newFoundStatus]);
       setFoundDisplay(true);
     } else {
       setFoundDisplay(false);

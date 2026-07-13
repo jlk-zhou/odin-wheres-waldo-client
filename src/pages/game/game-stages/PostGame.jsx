@@ -10,15 +10,15 @@ export default function PostGame({ totalSeconds, milliseconds }) {
   const [newRecord, setNewRecord] = useState(false); 
 
   useEffect(() => {
-    async function checkNewRecord() {
+    async function checkNewRecord(durationMs) {
       const records = await getRecords(); 
-      if (!records || records.length <= 10) setNewRecord(true); 
-      const lastRecord = records.at(10); 
-      if (durationMs < lastRecord.durationMs) {
+      if (!records || records.length < 10) setNewRecord(true); 
+      const lastRecord = records.at(9).durationMs; 
+      if (durationMs < lastRecord) {
         setNewRecord(true); 
       }; 
     } 
-    checkNewRecord()
+    checkNewRecord(durationMs)
   }, [durationMs])
 
   return (
