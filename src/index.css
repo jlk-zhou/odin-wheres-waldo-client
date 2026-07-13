@@ -1,1 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbit&family=Rubik+Glitch&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --font-rubik-glitch: "Rubik Glitch", system-ui;
+  --font-orbit: "Orbit", sans-serif;
+}
