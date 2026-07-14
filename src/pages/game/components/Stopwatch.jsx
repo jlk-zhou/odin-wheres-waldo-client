@@ -7,7 +7,7 @@ export default function Stopwatch({ totalSeconds }) {
       className={`absolute bottom-5 left-4 h-12 w-25 border-2 p-2 text-white`}
     >
       <div className={`absolute inset-0 -z-1 backdrop-brightness-50`}></div>
-      <p className={`text-center text-xl`}>
+      <p className={`text-center text-xl font-orbit`}>
         <span>{String(Math.floor(totalSeconds / 60)).padStart(2, "0")}</span>:
         <span>{String(totalSeconds % 60).padStart(2, "0")}</span>
       </p>

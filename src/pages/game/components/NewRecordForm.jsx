@@ -90,7 +90,7 @@ export default function NewRecordForm({ durationMs }) {
           />
         </div>
         <button
-          className={`w-fit cursor-pointer border-2 p-2 text-xl disabled:cursor-default disabled:opacity-50`}
+          className={`w-fit cursor-pointer border-2 p-2 text-xl text-gray-400 transition hover:not-disabled:text-white disabled:cursor-not-allowed disabled:opacity-50`}
           disabled={submitting || success}
           type="submit"
         >

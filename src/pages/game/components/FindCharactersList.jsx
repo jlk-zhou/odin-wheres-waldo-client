@@ -1,11 +1,11 @@
-import React from "react"; 
+import React from "react";
 import PropTypes from "prop-types";
 
 function FindCharactersListItem({ name, icon }) {
   return (
     <div className={`flex items-center gap-5`}>
       <img className={`size-15`} src={icon} alt={name} />
-      <p className={`text-xl`}>{name}</p>
+      <p className={`font-orbit text-xl`}>{name}</p>
     </div>
   );
 }

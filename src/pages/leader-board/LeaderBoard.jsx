@@ -7,8 +7,10 @@ import formatMs from "../../util/formatMs";
 
 function Record({ name, time }) {
   return (
-    <div className={`flex w-55 justify-between text-lg`}>
-      <p>{name}</p>
+    <div
+      className={`flex w-60 scrollbar-gutter-both items-center justify-between gap-4 border-2 p-3 text-lg`}
+    >
+      <p className={`text-center`}>{name}</p>
       <p>{time}</p>
     </div>
   );
@@ -18,14 +20,14 @@ function LeaderBoard() {
   const records = useLoaderData();
   return (
     <div
-      className={`flex h-screen flex-col items-center justify-start gap-2 pt-9`}
+      className={`font-orbit flex h-screen flex-col items-center justify-start gap-2 bg-black pt-9 text-white`}
     >
       <h1 className={`m-5 text-center text-3xl`}>Leader Board</h1>
       {records ? (
-        <ul className={`h-2/3`}>
+        <ul className={`flex h-2/3 flex-col gap-3 overflow-auto`}>
           {records.map((record) => {
             return (
-              <li key={record.id}>
+              <li className={`first:text-amber-300 nth-2:text-sky-200 nth-3:text-amber-700 text-gray-400`} key={record.id}>
                 <Record
                   name={record.player.name}
                   time={formatMs(record.durationMs)}
@@ -38,7 +40,7 @@ function LeaderBoard() {
         <p className={`h-2/3`}>There are no records yet. Be the first one!</p>
       )}
       <Link
-        className={`flex h-10 w-30 items-center justify-center border-2`}
+        className={`flex h-10 w-30 items-center justify-center border-2 text-gray-400 transition hover:text-white`}
         to={"/"}
       >
         Main Menu

@@ -10,7 +10,7 @@ import useCharacterFoundStatus from "../hooks/useCharacterFoundStatus";
 import TargetCursor from "../components/TargetCursor";
 
 function DuringGame({
-  resource, 
+  resource,
   illustration,
   characters,
   artist,
@@ -62,7 +62,7 @@ function DuringGame({
     (character) => character.found === true,
   );
   if (allCharactersFound) {
-    goToNextState(); 
+    goToNextState();
   }
 
   return (
@@ -96,7 +96,7 @@ function DuringGame({
       <div className={`sticky bottom-0`}>
         <Stopwatch totalSeconds={totalSeconds} />
         <Link
-          className={`absolute right-4 bottom-5 flex h-12 w-25 items-center justify-center border-2 text-white`}
+          className={`font-orbit absolute right-4 bottom-5 flex h-12 w-25 items-center justify-center border-2 text-gray-400 transition hover:text-white`}
           to={"/"}
         >
           <div className={`absolute inset-0 backdrop-brightness-50`}></div>
@@ -110,7 +110,7 @@ function DuringGame({
 
 DuringGame.propTypes = {
   illustration: PropTypes.object,
-  resource: PropTypes.string, 
+  resource: PropTypes.string,
   characters: PropTypes.array,
   artist: PropTypes.object,
   totalSeconds: PropTypes.number,
