@@ -2,16 +2,16 @@ import React from "react";
 import { Link, useOutletContext } from "react-router";
 import PropTypes from "prop-types";
 
-function MapButton({ id, mapName, imageUrl }) {
+function MapButton({ illustrationId, mapName, imageUrl }) {
   return (
     <>
       <Link
-        id={id}
+        id={illustrationId}
         className={`font-orbit relative flex h-25 w-60 items-center justify-center border-2 bg-cover bg-bottom text-xl text-white transition hover:scale-103 hover:[&_div]:backdrop-brightness-60`}
         style={{
           backgroundImage: `url(${imageUrl})`,
         }}
-        to={`/game/${id}`}
+        to={`/game/${illustrationId}`}
       >
         <div
           className={`absolute inset-0 size-full backdrop-brightness-30 transition`}
@@ -36,7 +36,7 @@ function ChooseMap() {
           return (
             <li key={illustration.id}>
               <MapButton
-                id={illustration.id}
+                illustrationId={illustration.id}
                 mapName={illustration.name}
                 imageUrl={illustration.thumbnail}
               />
@@ -55,7 +55,7 @@ function ChooseMap() {
 }
 
 MapButton.propTypes = {
-  id: PropTypes.string,
+  illustrationId: PropTypes.string,
   mapName: PropTypes.string,
   imageUrl: PropTypes.string,
 };

@@ -19,7 +19,7 @@ function Game() {
   const { resource, characters, artist } = useLoaderData();
   const params = useParams();
   const illustration = useOutletContext().find(
-    (illustration) => (illustration.id = params.illustrationId),
+    (illustration) => (illustration.id === params.illustrationId),
   );
 
   // Component Composition
