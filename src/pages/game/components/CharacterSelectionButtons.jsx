@@ -5,7 +5,7 @@ function SelectionButton({ character, illustrationId, handleSelection }) {
   return (
     <button
       onClick={handleSelection}
-      className={`relative flex size-fit cursor-pointer items-center border-2`}
+      className={`relative flex size-full cursor-pointer items-center border-2 font-orbit`}
       data-character-id={character.id}
       data-illustration-id={illustrationId}
     >
@@ -17,6 +17,7 @@ function SelectionButton({ character, illustrationId, handleSelection }) {
         src={character.imageUrl}
         alt={`choose-${character.name}`}
       />
+      <p className={`hidden sm:block text-lg px-3 text-center w-full`} >{character.name}</p>
     </button>
   );
 }

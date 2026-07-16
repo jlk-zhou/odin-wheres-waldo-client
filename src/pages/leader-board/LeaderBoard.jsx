@@ -8,7 +8,7 @@ import formatMs from "../../util/formatMs";
 function Record({ name, time }) {
   return (
     <div
-      className={`flex w-60 scrollbar-gutter-both items-center justify-between gap-4 border-2 p-3 text-lg`}
+      className={`flex w-60 scrollbar-gutter-both items-center justify-between gap-4 border-2 p-3 text-lg sm:w-85 md:w-110 lg:w-140`}
     >
       <p className={`text-center`}>{name}</p>
       <p>{time}</p>
@@ -27,7 +27,10 @@ function LeaderBoard() {
         <ul className={`flex h-2/3 flex-col gap-3 overflow-auto`}>
           {records.map((record) => {
             return (
-              <li className={`first:text-amber-300 nth-2:text-sky-200 nth-3:text-amber-700 text-gray-400`} key={record.id}>
+              <li
+                className={`text-gray-400 first:text-amber-300 nth-2:text-sky-200 nth-3:text-amber-700`}
+                key={record.id}
+              >
                 <Record
                   name={record.player.name}
                   time={formatMs(record.durationMs)}
