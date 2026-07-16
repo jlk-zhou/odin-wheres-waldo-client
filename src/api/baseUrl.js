@@ -1,1 +1,1 @@
-export const baseUrl = "https://odin-wheres-waldo-server-production.up.railway.app/"; 
+export const baseUrl = "https://odin-wheres-waldo-server-production.up.railway.app"; 
